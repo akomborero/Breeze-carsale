@@ -1,89 +1,66 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-neutral-900 text-white pt-20 pb-12 px-6 md:px-12 border-t border-neutral-800">
-      <div className="max-w-7xl mx-auto space-y-16">
-        
-        {/* Top Section: Brand & Contact Banner */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-neutral-800 pb-16">
-          <div className="lg:col-span-6 space-y-4">
-            <span className="text-xs font-black uppercase tracking-widest text-neutral-400">
-              GET IN TOUCH
-            </span>
-            <h2 className="text-3xl md:text-4xl font-black italic uppercase tracking-tight">
-              TALK TO US ABOUT YOUR NEXT VEHICLE
-            </h2>
-          </div>
-
-          <div className="lg:col-span-6">
-            <a
-              href="https://wa.me/263784532889"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center bg-white text-black font-black text-xs uppercase tracking-wider px-8 py-4 rounded-full hover:bg-neutral-200 transition-colors"
-            >
-              CHAT ON WHATSAPP
+    <footer className="bg-[#0B0D0F] text-white px-5 md:px-8 pt-16 pb-10 border-t border-white/5">
+      <div className="max-w-[1400px] mx-auto">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#14181C] border border-white/5 p-8 md:p-12 mb-16">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,245,66,0.18),transparent_45%)]" />
+          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#C8F542] mb-4">Let's talk</p>
+              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-[0.95]">
+                Your next car is
+                <span className="block text-white/45">a conversation away.</span>
+              </h2>
+            </div>
+            <a href="https://wa.me/263784532889" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 self-start bg-[#C8F542] text-[#0B0D0F] px-7 py-4 rounded-full font-bold text-sm hover:bg-[#d7fb6a] transition-colors shrink-0">
+              Chat on WhatsApp <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
         </div>
 
-        {/* Middle Section: Navigation Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          
-          {/* Brand Bio */}
-          <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-3xl font-black italic tracking-tight">
-              Kaysetrans Auto
-            </h3>
-            <p className="text-sm text-neutral-400 leading-relaxed font-medium max-w-md">
-              Kaysetrans Auto offers quality pre-owned and new vehicles in Zimbabwe. Browse our inventory or contact our team to find out more.
-            </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/8">
+          <div className="lg:col-span-5">
+            <Link to="/" className="inline-flex items-center gap-3">
+              <span className="w-10 h-10 rounded-xl bg-[#C8F542] text-[#0B0D0F] flex items-center justify-center font-black text-lg">B</span>
+              <span className="text-2xl font-extrabold tracking-tight">Breeze <span className="text-white/45">CarSale</span></span>
+            </Link>
+            <p className="mt-5 text-sm leading-relaxed text-white/55 max-w-sm">Premium pre-owned and new vehicles in Zimbabwe. Curated inventory, transparent pricing, and a team that actually picks up the phone.</p>
           </div>
 
-          {/* Contact Details */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-black uppercase tracking-widest text-white">
-              CONTACT US
-            </h4>
-            <ul className="space-y-3 text-sm text-neutral-400 font-medium">
-              <li>
-                <a href="tel:+263784532889" className="hover:text-white transition-colors">+263 784532889</a>
-              </li>
-              <li>
-                <a href="mailto:tinotendakatsande@gmail.com" className="hover:text-white transition-colors">tinotendakatsande@gmail.com</a>
-              </li>
-              <li>N04 Nigel Philip Eastly</li>
-              <li>Harare, Zimbabwe</li>
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Navigate</h4>
+            <ul className="space-y-3 text-sm text-white/70">
+              <li><Link to="/cars" className="hover:text-white transition-colors">Inventory</Link></li>
+              <li><Link to="/sell" className="hover:text-white transition-colors">Sell your car</Link></li>
+              <li><Link to="/news" className="hover:text-white transition-colors">Journal</Link></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">About</Link></li>
             </ul>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-black uppercase tracking-widest text-white">
-              QUICK LINKS
-            </h4>
-            <ul className="space-y-3 text-sm text-neutral-400 font-medium">
-              <li><Link to="/cars" className="hover:text-white transition-colors">Cars for Sale</Link></li>
-              <li><Link to="/news" className="hover:text-white transition-colors">News & Updates</Link></li>
-              <li><Link to="/sell" className="hover:text-white transition-colors">Sell Your Car</Link></li>
-              <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Contact</h4>
+            <ul className="space-y-3 text-sm text-white/70">
+              <li><a href="tel:+263784532889" className="hover:text-white transition-colors">+263 784532889</a></li>
+              <li><a href="mailto:tinotendakatsande@gmail.com" className="hover:text-white transition-colors break-all">tinotendakatsande@gmail.com</a></li>
             </ul>
           </div>
 
+          <div className="lg:col-span-3">
+            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Visit</h4>
+            <p className="text-sm text-white/70 leading-relaxed">N04 Nigel Philip Eastly<br />Harare, Zimbabwe</p>
+            <div className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[#C8F542]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C8F542]" /> Open for enquiries
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Bar: Copyright */}
-        <div className="pt-10 border-t border-neutral-800 text-xs font-extrabold uppercase tracking-wider text-neutral-500">
-          <span>© 2026 KAYSETRANS AUTO. ALL RIGHTS RESERVED.</span>
+        <div className="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-white/40">
+          <span>© 2026 Breeze CarSale. All rights reserved.</span>
+          <span>Designed &amp; Developed by <span className="text-white/65 font-medium">Makomborero Chidziva</span></span>
         </div>
-
-        {/* Developer credit */}
-        <div className="pt-3 text-[11px] font-medium tracking-wide text-neutral-500">
-          Designed &amp; Developed by{' '}
-          <span className="font-semibold text-neutral-300">Makomborero Chidziva</span>
-        </div>
-
       </div>
     </footer>
   );

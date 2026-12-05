@@ -116,7 +116,7 @@ export default function NewsAndVideos() {
           <div className="space-y-2">
             <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'News & Updates', url: '/news' }]} />
             <span className="text-xs font-black uppercase tracking-widest text-neutral-400">
-              KAYSETRANS JOURNAL & MEDIA HUB
+              BREEZE CARSALE JOURNAL & MEDIA HUB
             </span>
             <h1 className="text-4xl md:text-6xl font-black italic uppercase tracking-tight">
               NEWS & <span className="text-neutral-400">UPDATES</span>

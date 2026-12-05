@@ -194,7 +194,7 @@ export default function CarDetails() {
 
   const whatsappNumber = car.whatsappNumber || '263784532889';
   const whatsappMessage = encodeURIComponent(
-    `Hi, I am interested in the ${car.year || ''} ${car.make} ${car.model} listed for ${formattedPrice} on Kaysetrans Auto.`
+    `Hi, I am interested in the ${car.year || ''} ${car.make} ${car.model} listed for ${formattedPrice} on Breeze CarSale.`
   );
 
   return (
@@ -312,7 +312,7 @@ export default function CarDetails() {
           <div className="lg:col-span-5 bg-neutral-50/80 rounded-3xl p-8 border border-neutral-100 space-y-6">
             <h2 className="text-2xl font-black italic uppercase tracking-tight">ADD A PRIVATE NOTE</h2>
             <p className="text-[11px] leading-relaxed text-neutral-500 font-medium">
-              Notes are saved only in this browser for your own reference. They are not published and are not sent to Kaysetrans Auto.
+              Notes are saved only in this browser for your own reference. They are not published and are not sent to Breeze CarSale.
             </p>
             <form onSubmit={handleReviewSubmit} className="space-y-4">
               <div className="space-y-1">

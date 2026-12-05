@@ -1,177 +1,112 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { User, Menu, X } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import AdminLoginModal from './AdminLoginModal';
+
+const navItems = [
+  { to: '/cars', label: 'Inventory' },
+  { to: '/sell', label: 'Sell' },
+  { to: '/news', label: 'Journal' },
+  { to: '/about', label: 'About' },
+];
 
 export default function Navbar({ isAuthenticated, user, onLogin, onLogout, isLoginOpen, setIsLoginOpen }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // Fallback chain for user display name
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
   const displayName = user?.email || user?.user?.email || user?.name || user?.username || 'Admin';
 
-  const closeMobileMenu = () => setMobileMenuOpen(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   return (
     <>
-      <header className="bg-white border-b border-neutral-200 sticky top-0 z-50">
-        <nav className="w-full px-4 md:px-8 py-5 flex items-center justify-between">
-          
-          {/* Left Section: Brand Logo + Desktop Nav Links */}
-          <div className="flex items-center gap-12">
-            <Link 
-              to="/" 
-              onClick={closeMobileMenu}
-              className="text-2xl font-black italic tracking-tight text-black flex items-center gap-1.5"
-            >
-              <span>Kaysetrans</span>
-              <span className="not-italic font-extrabold">Auto</span>
+      <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#F5F5F2]/85 backdrop-blur-xl border-b border-black/5' : 'bg-[#F5F5F2]/60 backdrop-blur-md border-b border-transparent'}`}>
+        <nav className="max-w-[1400px] mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-6">
+          <Link to="/" className="flex items-center gap-3 group shrink-0">
+            <span className="w-10 h-10 rounded-xl bg-[#0B0D0F] text-[#C8F542] flex items-center justify-center font-black text-lg tracking-tight group-hover:scale-105 transition-transform">B</span>
+            <div className="leading-none">
+              <div className="text-[1.35rem] font-extrabold tracking-tight text-[#0B0D0F]">Breeze <span className="text-[#5E646C]">CarSale</span></div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#5E646C] mt-0.5">Zimbabwe</div>
+            </div>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-1 bg-white/70 border border-black/5 rounded-full px-2 py-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => `px-4 py-2 rounded-full text-sm font-semibold transition-all ${isActive ? 'bg-[#0B0D0F] text-white' : 'text-[#3A3F45] hover:text-[#0B0D0F] hover:bg-black/5'}`}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            {isAuthenticated && (
+              <NavLink
+                to="/admin/inventory"
+                className={({ isActive }) => `px-4 py-2 rounded-full text-sm font-semibold transition-all ${isActive ? 'bg-[#0B0D0F] text-white' : 'text-[#3A3F45] hover:text-[#0B0D0F] hover:bg-black/5'}`}
+              >
+                Admin
+              </NavLink>
+            )}
+          </div>
+
+          <div className="hidden md:flex items-center gap-3">
+            {isAuthenticated ? (
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-[#5E646C]">Hi, <span className="font-semibold text-[#0B0D0F]">{displayName}</span></span>
+                <button onClick={onLogout} className="text-sm font-semibold text-[#0B0D0F] hover:text-[#5E646C] transition-colors">Sign out</button>
+              </div>
+            ) : (
+              <button onClick={() => setIsLoginOpen(true)} className="text-sm font-semibold text-[#0B0D0F] px-4 py-2 rounded-full hover:bg-black/5 transition-colors">
+                Sign in
+              </button>
+            )}
+            <Link to="/cars" className="inline-flex items-center gap-2 bg-[#0B0D0F] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#1a1f24] transition-colors shadow-[0_8px_24px_rgba(11,13,15,0.18)]">
+              Browse cars <ArrowUpRight className="w-4 h-4" />
             </Link>
-
-            {/* Desktop Navigation Links */}
-            <div className="hidden md:flex items-center gap-8 text-sm font-bold text-black tracking-tight">
-              <Link to="/cars" className="hover:opacity-70 transition-opacity">
-                Cars for Sale
-              </Link>
-              <Link to="/about" className="hover:opacity-70 transition-opacity">
-                About Us
-              </Link>
-              <Link to="/news" className="hover:opacity-70 transition-opacity">
-                News & Videos
-              </Link>
-              <Link to="/sell" className="hover:opacity-70 transition-opacity">
-                Sell Your Car
-              </Link>
-
-              {isAuthenticated && (
-                <Link to="/admin/inventory" className="font-black text-black hover:opacity-70 transition-opacity">
-                  Manage Inventory
-                </Link>
-              )}
-            </div>
           </div>
 
-          {/* Right Section: User Auth (Desktop) + Hamburger Toggle (Mobile) */}
-          <div className="flex items-center gap-4">
-            
-            {/* Desktop Auth Status */}
-            <div className="hidden md:flex items-center gap-4">
-              {isAuthenticated ? (
-                <div className="flex items-center gap-3 text-xs md:text-sm">
-                  <span className="font-bold text-neutral-500">
-                    Hi, <span className="text-black font-extrabold">{displayName}</span>
-                  </span>
-                  <button
-                    onClick={onLogout}
-                    className="font-extrabold text-black hover:opacity-70 transition-opacity cursor-pointer ml-1"
-                  >
-                    Sign Out
-                  </button>
-                </div>
-              ) : (
-                <button 
-                  onClick={() => setIsLoginOpen(true)}
-                  className="flex items-center gap-2 text-sm font-bold text-black hover:opacity-70 transition-opacity cursor-pointer"
-                >
-                  <span>Sign In</span>
-                  <User className="w-5 h-5 text-black stroke-[2]" />
-                </button>
-              )}
-            </div>
-
-            {/* Mobile Hamburger Toggle Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-black hover:opacity-70 transition-opacity focus:outline-none"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-
-          </div>
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden w-11 h-11 rounded-full border border-black/10 bg-white flex items-center justify-center text-[#0B0D0F]" aria-label="Toggle menu">
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </nav>
 
-        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-b border-neutral-200 px-6 pt-4 pb-6 space-y-4 font-bold text-sm text-black border-t">
-            <Link 
-              to="/cars" 
-              onClick={closeMobileMenu} 
-              className="block py-2 border-b border-neutral-100 hover:opacity-70"
-            >
-              Cars for Sale
-            </Link>
-            <Link 
-              to="/about" 
-              onClick={closeMobileMenu} 
-              className="block py-2 border-b border-neutral-100 hover:opacity-70"
-            >
-              About Us
-            </Link>
-            <Link 
-              to="/news" 
-              onClick={closeMobileMenu} 
-              className="block py-2 border-b border-neutral-100 hover:opacity-70"
-            >
-              News & Videos
-            </Link>
-            <Link 
-              to="/sell" 
-              onClick={closeMobileMenu} 
-              className="block py-2 border-b border-neutral-100 hover:opacity-70"
-            >
-              Sell Your Car
-            </Link>
-
-            {isAuthenticated && (
-              <Link 
-                to="/admin/inventory" 
-                onClick={closeMobileMenu} 
-                className="block py-2 border-b border-neutral-100 font-black text-black hover:opacity-70"
-              >
-                Manage Inventory
-              </Link>
-            )}
-
-            {/* Mobile Auth Status */}
-            <div className="pt-2">
-              {isAuthenticated ? (
-                <div className="flex items-center justify-between py-2 text-xs">
-                  <span className="font-bold text-neutral-500">
-                    Hi, <span className="text-black font-extrabold">{displayName}</span>
-                  </span>
-                  <button
-                    onClick={() => {
-                      onLogout();
-                      closeMobileMenu();
-                    }}
-                    className="font-extrabold text-black hover:opacity-70 cursor-pointer"
-                  >
-                    Sign Out
-                  </button>
-                </div>
-              ) : (
-                <button 
-                  onClick={() => {
-                    setIsLoginOpen(true);
-                    closeMobileMenu();
-                  }}
-                  className="flex items-center gap-2 text-sm font-bold text-black hover:opacity-70 cursor-pointer pt-2"
-                >
-                  <User className="w-5 h-5 text-black stroke-[2]" />
-                  <span>Sign In</span>
-                </button>
+          <div className="md:hidden px-5 pb-5 animate-fade-in">
+            <div className="bg-white border border-black/5 rounded-3xl p-4 shadow-[0_20px_60px_rgba(0,0,0,0.08)] space-y-1">
+              {navItems.map((item) => (
+                <NavLink key={item.to} to={item.to} className={({ isActive }) => `block px-4 py-3 rounded-2xl text-sm font-semibold ${isActive ? 'bg-[#0B0D0F] text-white' : 'text-[#0B0D0F] hover:bg-black/5'}`}>
+                  {item.label}
+                </NavLink>
+              ))}
+              {isAuthenticated && (
+                <NavLink to="/admin/inventory" className={({ isActive }) => `block px-4 py-3 rounded-2xl text-sm font-semibold ${isActive ? 'bg-[#0B0D0F] text-white' : 'text-[#0B0D0F] hover:bg-black/5'}`}>
+                  Manage Inventory
+                </NavLink>
               )}
+              <div className="pt-3 mt-2 border-t border-black/5 flex gap-2">
+                {isAuthenticated ? (
+                  <button onClick={onLogout} className="flex-1 px-4 py-3 rounded-2xl text-sm font-semibold border border-black/10">Sign out</button>
+                ) : (
+                  <button onClick={() => { setIsLoginOpen(true); setMobileMenuOpen(false); }} className="flex-1 px-4 py-3 rounded-2xl text-sm font-semibold border border-black/10">Sign in</button>
+                )}
+                <Link to="/cars" className="flex-1 px-4 py-3 rounded-2xl text-sm font-semibold bg-[#0B0D0F] text-white text-center">Browse cars</Link>
+              </div>
             </div>
           </div>
         )}
       </header>
 
-      {/* Login Modal */}
-      <AdminLoginModal 
-        isOpen={isLoginOpen} 
-        onClose={() => setIsLoginOpen(false)} 
-        onSuccess={onLogin}
-      />
+      <AdminLoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} onSuccess={onLogin} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Gauge, Fuel, Settings2 } from 'lucide-react';
 import { getCachedCars, setCachedCars } from '../utils/carsCache';
 import { getPrerenderData } from '../utils/prerenderData';
 
@@ -23,30 +23,21 @@ function normalizeCars(data) {
 export default function HeroCard() {
   const prerenderCars = getPrerenderData()?.cars;
   const hasPrerenderData = Array.isArray(prerenderCars);
-
   const [cars, setCars] = useState(() => (hasPrerenderData ? normalizeCars(prerenderCars) : []));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(!hasPrerenderData);
-
   const navigate = useNavigate();
 
-  // Fetch cars from API (prerendered pages already contain genuine inventory)
   useEffect(() => {
     if (!hasPrerenderData) {
       const cached = getCachedCars();
-      if (cached) {
-        setCars(cached);
-        setLoading(false);
-        return;
-      }
+      if (cached) { setCars(cached); setLoading(false); return; }
     }
-
     fetch('https://smart-ar-backend.onrender.com/api/cars')
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
           const normalized = normalizeCars(data);
-
           setCars(normalized);
           try { setCachedCars(normalized); } catch { /* cache unavailable */ }
         }
@@ -55,191 +46,118 @@ export default function HeroCard() {
       .finally(() => setLoading(false));
   }, [hasPrerenderData]);
 
-  // Auto-slide effect every 4 seconds
   useEffect(() => {
     if (cars.length <= 1) return;
-
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % cars.length);
-    }, 4000);
-
+    const interval = setInterval(() => setCurrentIndex((p) => (p + 1) % cars.length), 5000);
     return () => clearInterval(interval);
   }, [cars.length]);
 
-  const nextSlide = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % cars.length);
-  };
+  const nextSlide = () => setCurrentIndex((p) => (p + 1) % cars.length);
+  const prevSlide = () => setCurrentIndex((p) => (p - 1 + cars.length) % cars.length);
 
-  const prevSlide = () => {
-    setCurrentIndex((prevIndex) => (prevIndex - 1 + cars.length) % cars.length);
-  };
+  const getCarImage = (car) => car.image || car.imageUrl || car.images?.[0] || car.car_images?.find((img) => img.is_primary)?.image_url || car.car_images?.[0]?.image_url || '';
 
-  // Helper to extract image URL safely
-  const getCarImage = (car) => {
-    if (car.image) return car.image;
-    if (car.imageUrl) return car.imageUrl;
-    if (car.images && car.images.length > 0) {
-      return car.images[0];
-    }
-    if (car.car_images && car.car_images.length > 0) {
-      return (
-        car.car_images.find((img) => img.is_primary)?.image_url ||
-        car.car_images[0]?.image_url
-      );
-    }
-    return '';
-  };
-
-  // IF CARS EXIST: Render Full Screen Auto Carousel
   if (!loading && cars.length > 0) {
     const activeCar = cars[currentIndex];
-
     return (
-      <div className="relative w-full min-h-[85vh] bg-black text-white overflow-hidden flex flex-col justify-end">
-        {/* Full Screen Background Slides */}
-        {cars.map((car, idx) => {
-          const imgUrl = getCarImage(car);
-          return (
-            <div
-              key={car.id || car._id || idx}
-              className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                idx === currentIndex ? 'opacity-100 z-0' : 'opacity-0 -z-10'
-              }`}
-            >
-              {imgUrl ? (
-                <img
-                  src={imgUrl}
-                  alt={`${car.make || ''} ${car.model || ''}`}
-                  className="w-full h-full object-cover object-center scale-105"
-                />
-              ) : (
-                <div className="w-full h-full bg-neutral-900 flex items-center justify-center text-neutral-600 font-black">
-                  NO IMAGE AVAILABLE
-                </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/30" />
+      <section className="relative bg-[#0B0D0F] text-white overflow-hidden">
+        <div className="absolute inset-0">
+          {cars.map((car, idx) => {
+            const imgUrl = getCarImage(car);
+            return (
+              <div key={car.id || idx} className={`absolute inset-0 transition-opacity duration-1000 ${idx === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
+                {imgUrl ? <img src={imgUrl} alt={`${car.make} ${car.model}`} className="w-full h-full object-cover scale-[1.02]" /> : <div className="w-full h-full bg-[#161A1E]" />}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D0F] via-[#0B0D0F]/70 to-[#0B0D0F]/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0F] via-transparent to-[#0B0D0F]/30" />
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 min-h-[88vh] flex flex-col justify-end pb-10 md:pb-14 pt-28">
+          <div className="max-w-3xl animate-fade-up">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs font-semibold tracking-wide text-white/90 mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#C8F542] animate-pulse" />
+              Fresh arrival · {currentIndex + 1} / {cars.length}
             </div>
-          );
-        })}
-
-        {/* Hero Overlay Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-12 flex flex-col justify-between h-full flex-grow">
-          
-          {/* Top Badge */}
-          <div className="pt-4">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase tracking-widest backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              JUST ARRIVED ({currentIndex + 1} / {cars.length})
-            </span>
-          </div>
-
-          {/* Vehicle Title & Info */}
-          <div className="space-y-4 max-w-2xl my-auto py-8">
-            <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tight italic leading-none drop-shadow-md">
-              {activeCar.make}{' '}
-              <span className="text-neutral-300 font-extrabold">{activeCar.model}</span>
+            <p className="text-[#C8F542] font-semibold tracking-[0.2em] uppercase text-xs md:text-sm mb-4">Premium inventory in Harare</p>
+            <h1 className="text-[clamp(2.8rem,8vw,7rem)] font-extrabold leading-[0.92] tracking-tight">
+              {activeCar.make}
+              <span className="block text-white/65">{activeCar.model}</span>
             </h1>
-
-            <p className="text-xl md:text-3xl font-bold tracking-wider text-neutral-300 flex items-center gap-3">
-              <span>{activeCar.year || 'N/A'} EDITION</span>
-              <span className="text-red-600">•</span>
-              <span className="text-white font-black">
-                ${activeCar.price ? Number(activeCar.price).toLocaleString() : '0'}
-              </span>
-            </p>
-
-            {activeCar.description && (
-              <p className="text-xs md:text-sm text-neutral-400 font-semibold line-clamp-2 max-w-lg">
-                {activeCar.description}
-              </p>
-            )}
-
-            <div className="flex flex-wrap gap-4 pt-4">
-              <Link
-                to={`/cars/${activeCar.id || activeCar._id}`}
-                className="px-8 py-4 bg-white text-black font-black text-xs uppercase tracking-wider rounded-full hover:bg-neutral-200 transition-all shadow-xl cursor-pointer text-center"
-              >
-                VIEW DETAILS
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm md:text-base text-white/75">
+              <span className="text-white font-bold text-2xl md:text-3xl tracking-tight">${activeCar.price ? Number(activeCar.price).toLocaleString() : '0'}</span>
+              <span className="w-1 h-1 rounded-full bg-white/30 hidden sm:block" />
+              <span className="inline-flex items-center gap-2"><Gauge className="w-4 h-4 text-[#C8F542]" />{activeCar.mileage === 'N/A' ? 'Mileage on request' : `${Number(activeCar.mileage).toLocaleString()} km`}</span>
+              <span className="inline-flex items-center gap-2"><Settings2 className="w-4 h-4 text-[#C8F542]" />{activeCar.transmission}</span>
+              <span className="inline-flex items-center gap-2"><Fuel className="w-4 h-4 text-[#C8F542]" />{activeCar.fuel}</span>
+            </div>
+            {activeCar.description && <p className="mt-5 text-white/60 max-w-xl text-sm md:text-base leading-relaxed line-clamp-2">{activeCar.description}</p>}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to={`/cars/${activeCar.id || activeCar._id}`} className="inline-flex items-center gap-2 bg-[#C8F542] text-[#0B0D0F] px-7 py-4 rounded-full font-bold text-sm hover:bg-[#d7fb6a] transition-colors">
+                View this car <ArrowUpRight className="w-4 h-4" />
               </Link>
-              <Link
-                to="/cars"
-                className="px-8 py-4 bg-black/40 backdrop-blur-md border border-white/30 text-white font-black text-xs uppercase tracking-wider rounded-full hover:bg-white/10 transition-all cursor-pointer text-center"
-              >
-                BROWSE INVENTORY
+              <Link to="/cars" className="inline-flex items-center gap-2 bg-white/10 text-white px-7 py-4 rounded-full font-semibold text-sm border border-white/15 hover:bg-white/15 backdrop-blur-md transition-colors">
+                Explore all inventory <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
 
-          {/* Pagination Indicators & Controls */}
-          <div className="flex items-center justify-between w-full pt-4">
-            <div className="flex items-center gap-2">
+          <div className="mt-12 flex items-end justify-between gap-6">
+            <div className="flex gap-2">
               {cars.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentIndex(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === currentIndex ? 'w-10 bg-red-600' : 'w-2 bg-white/40 hover:bg-white'
-                  }`}
-                />
+                <button key={idx} onClick={() => setCurrentIndex(idx)} aria-label={`Go to slide ${idx + 1}`} className={`h-1.5 rounded-full transition-all duration-300 ${idx === currentIndex ? 'w-12 bg-[#C8F542]' : 'w-6 bg-white/30 hover:bg-white/60'}`} />
               ))}
             </div>
-
             {cars.length > 1 && (
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={prevSlide}
-                  className="p-3.5 rounded-full bg-black/50 border border-white/20 text-white hover:bg-white hover:text-black transition-all backdrop-blur-md cursor-pointer"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={nextSlide}
-                  className="p-3.5 rounded-full bg-black/50 border border-white/20 text-white hover:bg-white hover:text-black transition-all backdrop-blur-md cursor-pointer"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
+              <div className="flex gap-2">
+                <button onClick={prevSlide} aria-label="Previous" className="w-12 h-12 rounded-full border border-white/20 bg-white/5 hover:bg-white hover:text-[#0B0D0F] transition-all flex items-center justify-center backdrop-blur-md"><ChevronLeft className="w-5 h-5" /></button>
+                <button onClick={nextSlide} aria-label="Next" className="w-12 h-12 rounded-full border border-white/20 bg-white/5 hover:bg-white hover:text-[#0B0D0F] transition-all flex items-center justify-center backdrop-blur-md"><ChevronRight className="w-5 h-5" /></button>
               </div>
             )}
           </div>
-
         </div>
-      </div>
+      </section>
     );
   }
 
-  // FALLBACK VIEW: Display standard Search Card when no database cars exist
   return (
-    <div className="relative w-full min-h-[85vh] bg-black flex items-center justify-start p-8 md:p-16 overflow-hidden">
-      {/* Background overlay image effect for fallback view */}
-      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=600')] bg-cover bg-center opacity-30 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent pointer-events-none" />
-
-      <div className="relative z-10 w-full max-w-sm p-8 rounded-3xl bg-black/40 backdrop-blur-md border border-white/20 shadow-[0_0_50px_rgba(255,255,255,0.15)] flex flex-col justify-between text-white">
-        <div>
-          <span className="text-[10px] tracking-widest text-gray-400 uppercase font-bold block mb-4">
-            KAYSETRANS AUTO
-          </span>
-
-          <h1 className="text-3xl font-black uppercase tracking-tight italic leading-none mb-4">
-            FIND YOUR <br /> NEXT <br /> VEHICLE
+    <section className="relative bg-[#0B0D0F] text-white overflow-hidden min-h-[88vh] flex items-center">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,245,66,0.18),transparent_45%),radial-gradient(ellipse_at_bottom_left,rgba(255,255,255,0.08),transparent_40%)]" />
+      <div className="absolute inset-0 opacity-[0.15]" style={{backgroundImage:'linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)',backgroundSize:'72px 72px'}} />
+      <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 py-28 grid lg:grid-cols-12 gap-12 items-center w-full">
+        <div className="lg:col-span-7">
+          <p className="inline-flex items-center gap-2 text-[#C8F542] font-semibold tracking-[0.22em] uppercase text-xs mb-6"><span className="w-8 h-px bg-[#C8F542]" />Breeze CarSale Zimbabwe</p>
+          <h1 className="text-[clamp(3rem,8.5vw,7.5rem)] font-extrabold leading-[0.9] tracking-tight">
+            Drive something
+            <span className="block text-white/55">extraordinary.</span>
           </h1>
-
-          <div className="w-8 h-0.5 bg-white mb-6" />
-
-          <p className="text-xs text-gray-300 leading-relaxed mb-8">
-            Browse the vehicles currently available, or contact our team for help finding the right car.
-          </p>
+          <p className="mt-7 text-lg text-white/65 max-w-xl leading-relaxed">A curated marketplace for pre-owned and new vehicles. Transparent pricing, direct conversations, and a buying experience that feels effortless.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <button onClick={() => navigate('/cars')} className="inline-flex items-center gap-2 bg-[#C8F542] text-[#0B0D0F] px-7 py-4 rounded-full font-bold text-sm hover:bg-[#d7fb6a] transition-colors">
+              Find your next car <ArrowRight className="w-4 h-4" />
+            </button>
+            <Link to="/sell" className="inline-flex items-center gap-2 bg-white/8 text-white px-7 py-4 rounded-full font-semibold text-sm border border-white/15 hover:bg-white/12 transition-colors">
+              Sell your car
+            </Link>
+          </div>
+          <div className="mt-14 grid grid-cols-3 gap-6 max-w-lg">
+            {[['Curated', 'Hand-picked vehicles'], ['Transparent', 'Clear pricing'], ['Direct', 'Talk to our team']].map(([v, l]) => (
+              <div key={v}><div className="text-white font-bold text-lg">{v}</div><div className="text-white/45 text-sm mt-1">{l}</div></div>
+            ))}
+          </div>
         </div>
-
-        <button 
-          onClick={() => navigate('/cars')}
-          className="w-full py-3.5 px-4 rounded-xl border border-white/30 bg-white/5 hover:bg-white hover:text-black transition-all duration-300 flex items-center justify-between group cursor-pointer"
-        >
-          <span className="text-xs font-bold uppercase tracking-wider">Find Your Dream Car</span>
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </button>
+        <div className="lg:col-span-5 relative">
+          <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_30px_100px_rgba(0,0,0,0.5)]">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1200" alt="Premium car" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0F]/60 via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-4 flex items-center justify-between">
+              <div><div className="text-xs text-white/60 uppercase tracking-wider font-semibold">Your next drive</div><div className="text-white font-bold mt-0.5">Starts at Breeze</div></div>
+              <div className="w-11 h-11 rounded-full bg-[#C8F542] text-[#0B0D0F] flex items-center justify-center"><ArrowUpRight className="w-5 h-5" /></div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -4,8 +4,8 @@
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'AutomotiveBusiness',
-  name: 'Kaysetrans Auto',
-  url: 'https://www.kaysetransauto.co.zw',
+  name: 'Breeze CarSale',
+  url: 'https://www.breezecarsale.co.zw',
   telephone: '+263 784532889',
   email: 'tinotendakatsande@gmail.com',
   address: {

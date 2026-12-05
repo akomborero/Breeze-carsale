@@ -12,7 +12,7 @@
 
 ## Canonical host
 
-`https://www.kaysetransauto.co.zw` is the single canonical host. The apex domain
+`https://www.breezecarsale.co.zw` is the single canonical host. The apex domain
 308-redirects to www, so `Seo.jsx`, `robots.txt`, `sitemap.xml` and every
 generated canonical/OG URL use `www` and resolve directly with HTTP 200.
 
@@ -34,7 +34,7 @@ and return a genuine 404.
 
 `src/utils/seoData.js` builds all vehicle SEO values from real API fields only:
 
-- Title: `<year> <make> <model> for Sale in Harare, Zimbabwe | Kaysetrans Auto`.
+- Title: `<year> <make> <model> for Sale in Harare, Zimbabwe | Breeze CarSale`.
   Missing fields are omitted rather than invented.
 - Description: real price, mileage, transmission, fuel and the supplied
   description, with a contact call to action.
@@ -85,10 +85,10 @@ factual copy on `/cars` and vehicle pages. The footer credit
 
 ## Google Search Console — connection instructions
 
-1. Ensure the site is deployed and `https://www.kaysetransauto.co.zw/` loads.
-2. In Search Console, add a **Domain property** for `kaysetransauto.co.zw`
+1. Ensure the site is deployed and `https://www.breezecarsale.co.zw/` loads.
+2. In Search Console, add a **Domain property** for `breezecarsale.co.zw`
    (covers apex and www). If only a URL-prefix property is possible, use the
-   `https://www.kaysetransauto.co.zw/` variant.
+   `https://www.breezecarsale.co.zw/` variant.
 3. Choose a verification method. For HTML-tag verification, copy the exact
    token Google gives you and set it as the Vercel environment variable
    `GSC_VERIFICATION_TOKEN`, then redeploy. The build writes

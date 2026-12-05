@@ -15,7 +15,6 @@ export default function App() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [user, setUser] = useState(null);
 
-  // Load actual user session from storage on mount & on auth changes
   const loadUserFromStorage = () => {
     const storedUser = localStorage.getItem('adminUser') || localStorage.getItem('user');
     const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
@@ -37,17 +36,11 @@ export default function App() {
 
   useEffect(() => {
     loadUserFromStorage();
-
-    // Event listener to synchronize auth changes instantly across components
-    const handleAuthChange = () => {
-      loadUserFromStorage();
-    };
-
+    const handleAuthChange = () => { loadUserFromStorage(); };
     window.addEventListener('authChange', handleAuthChange);
     return () => window.removeEventListener('authChange', handleAuthChange);
   }, []);
 
-  // Updated handleLogin accepts the logged-in user object passed from AdminLoginModal
   const handleLogin = (userData) => {
     setUser(userData);
     setIsAuthenticated(true);
@@ -65,7 +58,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-[#F5F5F2] text-[#0B0D0F]">
       <Navbar
         isAuthenticated={isAuthenticated}
         user={user}
@@ -83,17 +76,9 @@ export default function App() {
           <Route path="/about" element={<AboutUs />} />
           <Route path="/news" element={<NewsAndVideos />} />
           <Route path="/sell" element={<SellYourCar />} />
-          
-          {/* Admin Protected Route */}
-          <Route 
-            path="/admin/inventory" 
-            element={
-              isAuthenticated ? (
-                <ManageInventory onLogout={handleLogout} />
-              ) : (
-                <Navigate to="/" replace />
-              )
-            } 
+          <Route
+            path="/admin/inventory"
+            element={isAuthenticated ? <ManageInventory onLogout={handleLogout} /> : <Navigate to="/" replace />}
           />
         </Routes>
       </main>

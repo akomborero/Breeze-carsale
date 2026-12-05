@@ -44,7 +44,7 @@ export default function SellYourCar() {
     <div className="min-h-screen bg-white text-black py-12 px-6 md:px-12 font-sans">
       <Seo
         title="Sell Your Car"
-        description="Enquire about selling or consigning your vehicle with Kaysetrans Auto in Harare."
+        description="Enquire about selling or consigning your vehicle with Breeze CarSale in Harare."
         url="/sell"
         schema={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Sell Your Car', url: '/sell' }])}
       />
@@ -56,7 +56,7 @@ export default function SellYourCar() {
             <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Sell Your Car', url: '/sell' }]} />
           </div>
           <span className="text-xs font-black uppercase tracking-widest text-neutral-400">
-            KAYSETRANS VALUATION & CONSIGNMENT
+            BREEZE CARSALE VALUATION & CONSIGNMENT
           </span>
           <h1 className="text-4xl md:text-6xl font-black italic uppercase tracking-tight">
             SELL OR TRADE <span className="text-neutral-400">YOUR CAR</span>

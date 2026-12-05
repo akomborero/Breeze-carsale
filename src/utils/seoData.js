@@ -2,7 +2,7 @@
 // business details already published on the site. Nothing here invents a price,
 // specification, location, condition or availability claim.
 
-export const SITE_URL = 'https://www.kaysetransauto.co.zw';
+export const SITE_URL = 'https://www.breezecarsale.co.zw';
 export const MARKET = 'Harare, Zimbabwe';
 
 function clean(value) {
@@ -50,7 +50,7 @@ export function vehicleDescription(vehicle) {
   const detail = facts.length ? ` ${facts.join('. ')}.` : '';
   const note = supplied ? ` ${supplied}` : '';
 
-  return `Explore this ${subject} for sale in ${MARKET}.${detail}${note} Contact Kaysetrans Auto to enquire.`;
+  return `Explore this ${subject} for sale in ${MARKET}.${detail}${note} Contact Breeze CarSale to enquire.`;
 }
 
 export function vehicleImages(vehicle) {
@@ -67,8 +67,8 @@ export function primaryVehicleImage(vehicle) {
 export function vehicleImageAlt(vehicle, index = null) {
   const subject = vehicleSubject(vehicle) || 'Vehicle';
   return index === null
-    ? `${subject} at Kaysetrans Auto`
-    : `${subject} - image ${index + 1} at Kaysetrans Auto`;
+    ? `${subject} at Breeze CarSale`
+    : `${subject} - image ${index + 1} at Breeze CarSale`;
 }
 
 function withoutUndefined(value) {
@@ -146,7 +146,7 @@ export function breadcrumbSchema(items) {
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Kaysetrans Auto',
+  name: 'Breeze CarSale',
   url: SITE_URL,
   inLanguage: 'en-ZW',
 };

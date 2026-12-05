@@ -1,4 +1,4 @@
-export const CACHE_KEY = 'kaysetrans_cars_cache';
+export const CACHE_KEY = 'breeze_carsale_cache';
 export const CACHE_TTL = 1000 * 60 * 60; // 1 hour
 
 export function getCachedCars() {

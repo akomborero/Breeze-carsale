@@ -95,8 +95,8 @@ export default function CarsForSale() {
   return (
     <div className="min-h-screen bg-white text-black py-10 px-6 md:px-12 font-sans">
       <Seo
-        title="Cars For Sale — Kaysetrans Auto"
-        description="Browse vehicles currently listed by Kaysetrans Auto in Harare, Zimbabwe. Contact our team to confirm availability, specifications and next steps."
+        title="Cars For Sale — Breeze CarSale"
+        description="Browse vehicles currently listed by Breeze CarSale in Harare, Zimbabwe. Contact our team to confirm availability, specifications and next steps."
         url="/cars"
         schema={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Cars for Sale', url: '/cars' }])}
       />
@@ -109,7 +109,7 @@ export default function CarsForSale() {
             CARS FOR SALE
           </h1>
           <p className="max-w-2xl text-xs font-medium leading-relaxed text-neutral-500 md:text-sm">
-            Browse the vehicles currently listed by Kaysetrans Auto in Harare, Zimbabwe. Contact our team to confirm availability and arrange a viewing.
+            Browse the vehicles currently listed by Breeze CarSale in Harare, Zimbabwe. Contact our team to confirm availability and arrange a viewing.
           </p>
         </div>
 
@@ -250,7 +250,7 @@ export default function CarsForSale() {
                         {car.image ? (
                           <img
                             src={car.image}
-                            alt={`${car.year !== 'N/A' ? `${car.year} ` : ''}${car.make} ${car.model} at Kaysetrans Auto`}
+                            alt={`${car.year !== 'N/A' ? `${car.year} ` : ''}${car.make} ${car.model} at Breeze CarSale`}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         ) : (

@@ -39,8 +39,8 @@ export default function AboutUs() {
   return (
     <div className="min-h-screen bg-white text-black font-sans">
       <Seo
-        title="About — Kaysetrans Auto"
-        description="Learn about Kaysetrans Auto, our mission, values, and commitment to transparent vehicle sales in Zimbabwe."
+        title="About — Breeze CarSale"
+        description="Learn about Breeze CarSale, our mission, values, and commitment to transparent vehicle sales in Zimbabwe."
         url="/about"
         schema={[organizationSchema, websiteSchema, breadcrumbSchema([
           { name: 'Home', url: '/' },
@@ -55,7 +55,7 @@ export default function AboutUs() {
         <div className="max-w-7xl mx-auto relative z-10 space-y-8">
           <Breadcrumbs dark items={[{ name: 'Home', url: '/' }, { name: 'About Us', url: '/about' }]} />
           <div className="inline-flex items-center gap-2 bg-neutral-800 border border-neutral-700 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest text-neutral-300">
-            <span>ABOUT KAYSETRANS AUTO</span>
+            <span>ABOUT BREEZE CARSALE</span>
           </div>
 
           <h1 className="text-5xl md:text-7xl font-black italic uppercase tracking-tight leading-none max-w-4xl">
@@ -63,7 +63,7 @@ export default function AboutUs() {
           </h1>
 
           <p className="text-base md:text-lg text-neutral-400 font-medium max-w-2xl leading-relaxed">
-            Kaysetrans Auto offers hand-picked pre-owned and new vehicles, with clearly listed prices and direct contact with our team.
+            Breeze CarSale offers hand-picked pre-owned and new vehicles, with clearly listed prices and direct contact with our team.
           </p>
 
           <div className="pt-4 flex flex-wrap gap-4">
@@ -104,7 +104,7 @@ export default function AboutUs() {
               DRIVEN BY PASSION. BACKED BY INTEGRITY.
             </h2>
             <p className="text-sm text-neutral-600 font-medium leading-relaxed">
-              At Kaysetrans Auto, we believe buying a car should be straightforward. Our aim is to make vehicle details and pricing clear, so you can ask the right questions before you decide.
+              At Breeze CarSale, we believe buying a car should be straightforward. Our aim is to make vehicle details and pricing clear, so you can ask the right questions before you decide.
             </p>
             <p className="text-sm text-neutral-600 font-medium leading-relaxed">
               Whether you are looking for an economical daily commuter or a larger executive vehicle, our team can help you explore the vehicles currently available.
@@ -142,7 +142,7 @@ export default function AboutUs() {
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="text-xs font-black uppercase tracking-widest text-neutral-400">WHY CHOOSE US</span>
             <h2 className="text-3xl md:text-4xl font-black italic uppercase tracking-tight">
-              THE KAYSETRANS STANDARDS
+              THE BREEZE CARSALE STANDARDS
             </h2>
           </div>
 

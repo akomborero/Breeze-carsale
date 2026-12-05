@@ -1,4 +1,4 @@
-// Build-time prerendering for public Kaysetrans Auto pages.
+// Build-time prerendering for public Breeze CarSale pages.
 //
 // Renders the existing React app with genuine data from the live inventory API,
 // writes static HTML for every public route, generates a sitemap from the same
@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const SITE_URL = 'https://www.kaysetransauto.co.zw';
+const SITE_URL = 'https://www.breezecarsale.co.zw';
 const API_BASE_URL = (process.env.API_BASE_URL || 'https://smart-ar-backend.onrender.com').replace(/\/+$/, '');
 const STATIC_ROUTES = ['/', '/cars', '/about', '/news', '/sell'];
 
