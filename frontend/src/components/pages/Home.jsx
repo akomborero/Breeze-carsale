@@ -1,7 +1,9 @@
 import HeroCard from '../HeroCard';
+import PremiumBrands from '../PremiumBrands';
 import FindMatch from '../FindMatch';
-import WhyChooseUs from '../WhyChooseUs';
 import FeaturedStock from '../FeaturedStock';
+import SellCarBanner from '../SellCarBanner';
+import WhyChooseUs from '../WhyChooseUs';
 import NewsSection from '../NewsSection';
 import FAQSection from '../FAQSection';
 import Seo from '../Seo';
@@ -18,8 +20,10 @@ export default function Home() {
         schema={[organizationSchema, websiteSchema]}
       />
       <HeroCard />
+      <PremiumBrands />
       <FindMatch />
       <FeaturedStock />
+      <SellCarBanner />
       <WhyChooseUs />
       <NewsSection />
       <FAQSection />
