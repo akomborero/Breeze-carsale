@@ -2,6 +2,8 @@
 // business details already published on the site. Nothing here invents a price,
 // specification, location, condition or availability claim.
 
+import { normalizeImageUrl } from './imageUrl';
+
 export const SITE_URL = 'https://www.breezecarsale.co.zw';
 export const MARKET = 'Harare, Zimbabwe';
 
@@ -55,13 +57,13 @@ export function vehicleDescription(vehicle) {
 
 export function vehicleImages(vehicle) {
   const images = Array.isArray(vehicle?.car_images) ? vehicle.car_images : [];
-  return images.map((img) => clean(img.image_url)).filter(Boolean);
+  return images.map((img) => normalizeImageUrl(clean(img.image_url))).filter(Boolean);
 }
 
 export function primaryVehicleImage(vehicle) {
   const images = Array.isArray(vehicle?.car_images) ? vehicle.car_images : [];
   const primary = images.find((img) => img.is_primary) || images[0];
-  return primary ? clean(primary.image_url) : '';
+  return primary ? normalizeImageUrl(clean(primary.image_url)) : '';
 }
 
 export function vehicleImageAlt(vehicle, index = null) {

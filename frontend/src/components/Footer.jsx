@@ -15,7 +15,7 @@ export default function Footer() {
                 <span className="block text-white/45">a conversation away.</span>
               </h2>
             </div>
-            <a href="https://wa.me/263784532889" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 self-start bg-[#C8F542] text-[#0B0D0F] px-7 py-4 rounded-full font-bold text-sm hover:bg-[#d7fb6a] transition-colors shrink-0">
+            <a href="https://wa.me/263771716547" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 self-start bg-[#C8F542] text-[#0B0D0F] px-7 py-4 rounded-full font-bold text-sm hover:bg-[#d7fb6a] transition-colors shrink-0">
               Chat on WhatsApp <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
@@ -43,7 +43,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Contact</h4>
             <ul className="space-y-3 text-sm text-white/70">
-              <li><a href="tel:+263784532889" className="hover:text-white transition-colors">+263 784532889</a></li>
+              <li><a href="tel:+263771716547" className="hover:text-white transition-colors">0771716547</a></li>
               <li><a href="mailto:tinotendakatsande@gmail.com" className="hover:text-white transition-colors break-all">tinotendakatsande@gmail.com</a></li>
             </ul>
           </div>

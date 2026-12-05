@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   LayoutDashboard, Plus, Trash2, Car, Database, Loader2, Upload, X,
-  Menu, ChevronRight, LogOut, ArrowUpRight, Image as ImageIcon, ShieldCheck, Search,
+  Menu, ChevronRight, LogOut, ArrowUpRight, Image as ImageIcon, ShieldCheck, Search, Pencil,
 } from 'lucide-react';
 import { clearCachedCars } from '../../utils/carsCache';
+import { normalizeImageUrl } from '../../utils/imageUrl';
 import ConfirmDialog from '../ConfirmDialog.jsx';
+import EditCarModal from '../EditCarModal.jsx';
 import { useToast } from '../../context/useToast.js';
 
 const inputClass = 'w-full rounded-2xl border border-black/10 bg-[#FBFBFA] px-4 py-3 text-sm text-[#0B0D0F] placeholder-[#5E646C]/60 outline-none transition-all focus:border-[#0B0D0F] focus:bg-white focus:ring-4 focus:ring-[#C8F542]/15';
@@ -59,6 +61,7 @@ export default function ManageInventory({ onLogout }) {
   const [selectedImages, setSelectedImages] = useState([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
+  const [editingCar, setEditingCar] = useState(null);
   const [query, setQuery] = useState('');
   const { showToast } = useToast();
 
@@ -157,6 +160,16 @@ export default function ManageInventory({ onLogout }) {
   };
 
   const handleDeleteCar = (id) => setPendingDeleteId(id);
+
+  const handleCarSaved = (updatedCar, message, imageError) => {
+    setFleet((prev) => prev.map((car) => (
+      (car.id || car._id) === (updatedCar.id || updatedCar._id) ? updatedCar : car
+    )));
+    setEditingCar(null);
+    try { clearCachedCars(); } catch (e) { /* cache unavailable */ }
+    if (imageError) showToast(imageError, 'error');
+    else showToast(message || 'Vehicle updated successfully.', 'success');
+  };
 
   const confirmDeleteCar = async () => {
     const id = pendingDeleteId;
@@ -408,8 +421,8 @@ export default function ManageInventory({ onLogout }) {
                           <tr key={carId} className="group transition-colors hover:bg-[#FBFBFA]">
                             <td className="px-6 md:px-8 py-4">
                               <div className="flex items-center gap-4">
-                                {car.images?.[0] ? (
-                                  <img src={car.images[0]} alt={car.model} className="h-14 w-20 rounded-xl border border-black/5 object-cover bg-[#F5F5F2]" />
+                                {normalizeImageUrl(car.car_images?.find((img) => img.is_primary)?.image_url || car.car_images?.[0]?.image_url || car.images?.[0] || '') ? (
+                                  <img src={normalizeImageUrl(car.car_images?.find((img) => img.is_primary)?.image_url || car.car_images?.[0]?.image_url || car.images?.[0] || '')} alt={car.model} className="h-14 w-20 rounded-xl border border-black/5 object-cover bg-[#F5F5F2]" />
                                 ) : (
                                   <span className="flex h-14 w-20 items-center justify-center rounded-xl border border-black/5 bg-[#F5F5F2] text-[#5E646C]"><Car className="h-5 w-5" /></span>
                                 )}
@@ -422,10 +435,15 @@ export default function ManageInventory({ onLogout }) {
                             <td className="px-6 py-4 text-sm font-medium tabular-nums text-[#5E646C]">{car.year}</td>
                             <td className="px-6 py-4 text-sm font-extrabold tabular-nums text-[#0B0D0F]">${car.price?.toLocaleString()}</td>
                             <td className="px-6 py-4"><StatusBadge status={car.status || 'available'} /></td>
-                            <td className="px-6 md:px-8 py-4 text-right">
-                              <button type="button" onClick={() => handleDeleteCar(carId)} aria-label={`Delete ${car.make} ${car.model}`} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-[#5E646C] transition-all hover:border-red-200 hover:bg-red-50 hover:text-red-500">
-                                <Trash2 className="h-4 w-4" />
-                              </button>
+                            <td className="px-6 md:px-8 py-4">
+                              <div className="flex items-center justify-end gap-2">
+                                <button type="button" onClick={() => setEditingCar(car)} aria-label={`Edit ${car.make} ${car.model}`} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-[#5E646C] transition-all hover:border-[#C8F542] hover:bg-[#C8F542]/20 hover:text-[#0B0D0F]">
+                                  <Pencil className="h-4 w-4" />
+                                </button>
+                                <button type="button" onClick={() => handleDeleteCar(carId)} aria-label={`Delete ${car.make} ${car.model}`} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 text-[#5E646C] transition-all hover:border-red-200 hover:bg-red-50 hover:text-red-500">
+                                  <Trash2 className="h-4 w-4" />
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );
@@ -438,6 +456,14 @@ export default function ManageInventory({ onLogout }) {
           </div>
         </main>
       </div>
+
+      {editingCar && (
+        <EditCarModal
+          car={editingCar}
+          onClose={() => setEditingCar(null)}
+          onSaved={handleCarSaved}
+        />
+      )}
 
       <ConfirmDialog
         isOpen={pendingDeleteId !== null}

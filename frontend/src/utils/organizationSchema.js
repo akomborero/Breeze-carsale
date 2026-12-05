@@ -6,7 +6,7 @@ export const organizationSchema = {
   '@type': 'AutomotiveBusiness',
   name: 'Breeze CarSale',
   url: 'https://www.breezecarsale.co.zw',
-  telephone: '+263 784532889',
+  telephone: '+263 771716547',
   email: 'tinotendakatsande@gmail.com',
   address: {
     '@type': 'PostalAddress',

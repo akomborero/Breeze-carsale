@@ -10,10 +10,23 @@ import NewsAndVideos from './components/pages/NewsAndVideos';
 import SellYourCar from './components/pages/SellYourCar';
 import ManageInventory from './components/pages/ManageInventory';
 
+function readStoredSession() {
+  try {
+    const storedUser = localStorage.getItem('adminUser') || localStorage.getItem('user');
+    const token = localStorage.getItem('adminToken') || localStorage.getItem('token');
+    if (token && storedUser) {
+      return { authenticated: true, user: JSON.parse(storedUser) };
+    }
+  } catch (err) {
+    console.error('Failed to parse user session:', err);
+  }
+  return { authenticated: false, user: null };
+}
+
 export default function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => readStoredSession().authenticated);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => readStoredSession().user);
 
   const loadUserFromStorage = () => {
     const storedUser = localStorage.getItem('adminUser') || localStorage.getItem('user');

@@ -1,3 +1,5 @@
+import { normalizeImageUrl } from './imageUrl';
+
 export const CACHE_KEY = 'breeze_carsale_cache';
 export const CACHE_TTL = 1000 * 60 * 60; // 1 hour
 
@@ -11,7 +13,7 @@ export function getCachedCars() {
     // An empty array is not a usable cache hit. It is usually the result of a
     // temporary empty/unavailable API response and would hide live inventory.
     if (parsed.cars.length === 0) return null;
-    return parsed.cars;
+    return parsed.cars.map((car) => ({ ...car, image: normalizeImageUrl(car.image) }));
   } catch (e) {
     console.warn('Error reading cars cache', e);
     return null;

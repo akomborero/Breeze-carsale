@@ -38,7 +38,7 @@ export default function FAQSection() {
               <h3 className="text-2xl font-bold tracking-tight">Talk to our team.</h3>
               <p className="mt-3 text-sm text-white/60 leading-relaxed">Can't find what you're looking for? We're a message away.</p>
               <div className="mt-6 flex flex-col gap-3">
-                <a href="https://wa.me/263784532889" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-5 py-3.5 rounded-full bg-[#C8F542] text-[#0B0D0F] font-bold text-sm hover:bg-[#d7fb6a] transition-colors">Chat on WhatsApp</a>
+                <a href="https://wa.me/263771716547" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-5 py-3.5 rounded-full bg-[#C8F542] text-[#0B0D0F] font-bold text-sm hover:bg-[#d7fb6a] transition-colors">Chat on WhatsApp</a>
                 <a href="mailto:tinotendakatsande@gmail.com" className="inline-flex items-center justify-center px-5 py-3.5 rounded-full border border-white/15 text-white font-semibold text-sm hover:bg-white/10 transition-colors">Email us</a>
               </div>
             </div>

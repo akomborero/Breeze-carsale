@@ -220,10 +220,14 @@ export const createCar = async (req, res) => {
   }
 };
 
-// PUT /api/cars/:id - Update an existing car listing
+// PUT /api/cars/:id - Update every detail of an existing listing, including
+// its gallery: remove photos, add new ones, and choose the primary photo.
 export const updateCar = async (req, res) => {
   const { id } = req.params;
-  const { make, model, year, price, mileage, description, status } = req.body || {};
+  const {
+    make, model, year, price, mileage, description, status,
+    images, removeImageIds, primaryImageId,
+  } = req.body || {};
 
   try {
     const { rows } = await query(
@@ -232,16 +236,108 @@ export const updateCar = async (req, res) => {
            description = $6, status = $7
        WHERE id = $8
        RETURNING ${RETURN_COLUMNS}`,
-      [make, model, Number(year), Number(price), Number(mileage), description, status, id],
+      [make, model, Number(year), Number(price), Number(mileage), description || '', status || 'available', id],
     );
 
     if (rows.length === 0) {
       return res.status(404).json({ error: 'Car not found or failed to update' });
     }
 
+    const carId = rows[0].id;
+    const problems = [];
+    const hasImageEdits = (
+      (Array.isArray(images) && images.length > 0)
+      || (Array.isArray(removeImageIds) && removeImageIds.length > 0)
+      || (primaryImageId !== undefined && primaryImageId !== null && primaryImageId !== '')
+    );
+
+    // Remove selected photos belonging to this vehicle only.
+    if (hasImageEdits && Array.isArray(removeImageIds) && removeImageIds.length > 0) {
+      const ids = removeImageIds.map(Number).filter((value) => Number.isInteger(value) && value > 0);
+      if (ids.length > 0) {
+        await query('DELETE FROM car_images WHERE car_id = $1 AND id = ANY($2::int[])', [carId, ids]);
+      }
+    }
+
+    // Append new photos sent as base64 data URLs by the admin editor.
+    if (hasImageEdits && Array.isArray(images)) {
+      for (let index = 0; index < images.length; index += 1) {
+        const entry = images[index];
+        const reference = entry && typeof entry === 'object' ? entry.image_url : entry;
+        const decoded = parseImageDataUrl(reference);
+
+        if (!decoded) {
+          problems.push(`Image at position ${index}: unsupported format`);
+          continue;
+        }
+
+        const validationError = assertValidImage({
+          mimetype: decoded.mimeType,
+          size: decoded.buffer.length,
+          buffer: decoded.buffer,
+        });
+        if (validationError) {
+          problems.push(`Image at position ${index}: ${validationError}`);
+          continue;
+        }
+
+        try {
+          await storeImageBytes(decoded, { carId, isPrimary: false });
+        } catch (error) {
+          problems.push(`Image at position ${index} failed to save: ${error.message}`);
+        }
+      }
+    }
+
+    let imageRows = [];
+
+    if (hasImageEdits) {
+      // Choose the primary photo, or guarantee one exists after edits.
+      const chosenId = primaryImageId === undefined || primaryImageId === null || primaryImageId === ''
+        ? null
+        : Number(primaryImageId);
+
+      if (chosenId !== null && Number.isInteger(chosenId)) {
+        const { rowCount } = await query(
+          'SELECT id FROM car_images WHERE id = $1 AND car_id = $2',
+          [chosenId, carId],
+        );
+        if (rowCount === 0) {
+          problems.push('The selected primary photo does not belong to this vehicle.');
+        } else {
+          await query('UPDATE car_images SET is_primary = false WHERE car_id = $1', [carId]);
+          await query('UPDATE car_images SET is_primary = true WHERE id = $1', [chosenId]);
+        }
+      } else {
+        await query(
+          `UPDATE car_images SET is_primary = true
+           WHERE id = (
+             SELECT id FROM car_images WHERE car_id = $1 ORDER BY id LIMIT 1
+           )
+           AND NOT EXISTS (
+             SELECT 1 FROM car_images WHERE car_id = $1 AND is_primary = true
+           )`,
+          [carId],
+        );
+      }
+
+      const { rows } = await query(
+        'SELECT id, image_url, is_primary FROM car_images WHERE car_id = $1 ORDER BY id',
+        [carId],
+      );
+      imageRows = rows;
+    }
+
+    const updatedCar = {
+      ...publicCar(rows[0]),
+      images: imageRows,
+      car_images: imageRows,
+    };
+
     return res.status(200).json({
-      message: 'Car updated successfully!',
-      car: publicCar(rows[0]),
+      message: problems.length ? 'Vehicle updated with some image warnings.' : 'Vehicle updated successfully!',
+      car: updatedCar,
+      ...(problems.length ? { imageError: problems.join('; ') } : {}),
     });
   } catch (error) {
     console.error('Error updating car:', error.message);

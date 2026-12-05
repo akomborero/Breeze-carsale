@@ -4,6 +4,7 @@ import { Loader2 } from 'lucide-react';
 import Seo from '../Seo';
 import { getCachedCars, setCachedCars, clearCachedCars } from '../../utils/carsCache';
 import { getPrerenderData } from '../../utils/prerenderData';
+import { normalizeImageUrl } from '../../utils/imageUrl';
 import { breadcrumbSchema } from '../../utils/seoData';
 import Breadcrumbs from '../Breadcrumbs';
 
@@ -16,6 +17,7 @@ function normalizeCars(data) {
       car.car_images?.find((img) => img.is_primary)?.image_url ||
       car.car_images?.[0]?.image_url ||
       '';
+    const normalizedImg = normalizeImageUrl(primaryImg);
 
     return {
       id: car.id || car._id,
@@ -26,7 +28,7 @@ function normalizeCars(data) {
       mileage: car.mileage || 'N/A',
       transmission: car.transmission || 'Automatic',
       fuel: car.fuel || 'Petrol',
-      image: primaryImg,
+      image: normalizedImg,
     };
   });
 }
@@ -81,7 +83,7 @@ export default function CarsForSale() {
   }, [hasPrerenderData]);
 
   const availableMakes = ['All', ...new Set(cars.map((car) => car.make))].filter(Boolean);
-  const whatsappHref = `https://wa.me/263784532889?text=${encodeURIComponent('Hello, I would like to enquire about the vehicles currently available.')}`;
+  const whatsappHref = `https://wa.me/263771716547?text=${encodeURIComponent('Hello, I would like to enquire about the vehicles currently available.')}`;
 
   const filteredCars = cars.filter((car) => {
     const fullTitle = `${car.make} ${car.model}`.toLowerCase();

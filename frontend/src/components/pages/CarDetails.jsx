@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Loader2, AlertCircle } from 'lucide-react';
 import { getCachedCars } from '../../utils/carsCache';
 import { getPrerenderData } from '../../utils/prerenderData';
+import { normalizeImageUrl } from '../../utils/imageUrl';
 import {
   vehicleTitle,
   vehicleDescription,
@@ -125,6 +126,11 @@ export default function CarDetails() {
 
         src = src.trim();
 
+        // Rewrite links to a previous backend host (or a relative path) before
+        // any other handling, so older listings still show their photos.
+        const normalizedSrc = normalizeImageUrl(src);
+        if (normalizedSrc !== src) return normalizedSrc;
+
         // 1. Handle HTTP / HTTPS URLs directly
         if (src.startsWith('http://') || src.startsWith('https://')) {
           return src;
@@ -192,7 +198,7 @@ export default function CarDetails() {
     ? `${car.mileage.toLocaleString()} km` 
     : car.mileage || 'N/A';
 
-  const whatsappNumber = car.whatsappNumber || '263784532889';
+  const whatsappNumber = car.whatsappNumber || '263771716547';
   const whatsappMessage = encodeURIComponent(
     `Hi, I am interested in the ${car.year || ''} ${car.make} ${car.model} listed for ${formattedPrice} on Breeze CarSale.`
   );

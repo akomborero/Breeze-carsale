@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Loader2, Gauge, Fuel, Settings2 } from 'lucide-react';
 import { getCachedCars, setCachedCars } from '../utils/carsCache';
 import { getPrerenderData } from '../utils/prerenderData';
+import { normalizeImageUrl } from '../utils/imageUrl';
 
 const TABS = ['In Stock', 'New Cars', 'Used Cars'];
 
@@ -13,7 +14,7 @@ function formatCars(data) {
     price: car.price ? `$${Number(car.price).toLocaleString()}` : '$0',
     priceValue: Number(car.price) || 0,
     year: car.year && car.year !== 0 && car.year !== '0' ? car.year : 'N/A',
-    image: car.image || car.imageUrl || car.images?.[0] || car.car_images?.find((img) => img.is_primary)?.image_url || car.car_images?.[0]?.image_url || '',
+    image: normalizeImageUrl(car.image || car.imageUrl || car.images?.[0] || car.car_images?.find((img) => img.is_primary)?.image_url || car.car_images?.[0]?.image_url || ''),
     mileage: car.mileage || '',
     transmission: car.transmission || '',
     fuel: car.fuel || '',
@@ -55,7 +56,7 @@ export default function FeaturedStock() {
             mileage: car.mileage || 'N/A',
             transmission: car.transmission || 'Automatic',
             fuel: car.fuel || 'Petrol',
-            image: car.image || car.imageUrl || car.images?.[0] || car.car_images?.find((img) => img.is_primary)?.image_url || car.car_images?.[0]?.image_url || '',
+            image: normalizeImageUrl(car.image || car.imageUrl || car.images?.[0] || car.car_images?.find((img) => img.is_primary)?.image_url || car.car_images?.[0]?.image_url || ''),
           }));
           try { setCachedCars(normalized); } catch { /* cache unavailable */ }
           setCars(formatCars(normalized));
@@ -77,7 +78,7 @@ export default function FeaturedStock() {
     el.scrollBy({ left: direction * (el.clientWidth * 0.8), behavior: 'smooth' });
   };
 
-  const whatsappHref = `https://wa.me/263784532889?text=${encodeURIComponent('Hello, I would like to enquire about the vehicles currently available.')}`;
+  const whatsappHref = `https://wa.me/263771716547?text=${encodeURIComponent('Hello, I would like to enquire about the vehicles currently available.')}`;
 
   return (
     <section className="bg-white py-16 md:py-24 px-5 md:px-8">
