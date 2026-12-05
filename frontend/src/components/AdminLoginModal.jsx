@@ -16,7 +16,7 @@ export default function AdminLoginModal({ isOpen, onClose, onSuccess }) {
     setErrorMessage('');
 
     try {
-      const response = await fetch('https://smart-ar-backend.onrender.com/api/auth/login', {
+      const response = await fetch('https://breeze-carsale.onrender.com/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),

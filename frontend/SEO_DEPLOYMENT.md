@@ -109,7 +109,7 @@ No verification token is stored in this repository.
 |---|---|---|
 | `GSC_VERIFICATION_TOKEN` | token from Search Console | `google-site-verification` meta on every generated page |
 | `GA4_MEASUREMENT_ID` | `G-XXXXXXXXXX` | gtag.js loader + config on every generated page |
-| `API_BASE_URL` (optional) | backend origin, default `https://smart-ar-backend.onrender.com` | used only by the prerender script |
+| `API_BASE_URL` (optional) | backend origin, default `https://breeze-carsale.onrender.com` | used only by the prerender script |
 
 Set them as Vercel Environment Variables (Project → Settings → Environment
 Variables) and redeploy. Leave unset to omit tags. Invalid values are ignored

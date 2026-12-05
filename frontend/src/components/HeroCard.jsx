@@ -33,7 +33,7 @@ export default function HeroCard() {
       const cached = getCachedCars();
       if (cached) { setCars(cached); setLoading(false); return; }
     }
-    fetch('https://smart-ar-backend.onrender.com/api/cars')
+    fetch('https://breeze-carsale.onrender.com/api/cars')
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {

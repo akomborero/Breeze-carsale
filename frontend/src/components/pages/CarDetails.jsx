@@ -37,7 +37,7 @@ export default function CarDetails() {
     const fetchCarDetails = async (hasCached) => {
       try {
         setError(null);
-        const response = await fetch(`https://smart-ar-backend.onrender.com/api/cars/${id}`);
+        const response = await fetch(`https://breeze-carsale.onrender.com/api/cars/${id}`);
 
         if (!response.ok) {
           throw new Error('Vehicle details could not be loaded.');
@@ -142,7 +142,7 @@ export default function CarDetails() {
 
         // 3. Handle relative server paths
         const cleanPath = src.startsWith('/') ? src : `/${src}`;
-        return `https://smart-ar-backend.onrender.com${cleanPath}`;
+        return `https://breeze-carsale.onrender.com${cleanPath}`;
       })
       .filter(Boolean);
   };

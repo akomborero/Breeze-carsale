@@ -56,7 +56,7 @@ export default function CarsForSale() {
       }
     }
 
-    fetch('https://smart-ar-backend.onrender.com/api/cars')
+    fetch('https://breeze-carsale.onrender.com/api/cars')
       .then((res) => {
         if (!res.ok) throw new Error('Inventory request failed');
         return res.json();

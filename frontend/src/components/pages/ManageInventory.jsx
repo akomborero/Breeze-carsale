@@ -71,7 +71,7 @@ export default function ManageInventory({ onLogout }) {
   const fetchCars = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch('https://smart-ar-backend.onrender.com/api/cars');
+      const response = await fetch('https://breeze-carsale.onrender.com/api/cars');
       if (response.ok) {
         const data = await response.json();
         setFleet(data);
@@ -125,7 +125,7 @@ export default function ManageInventory({ onLogout }) {
         status: form.status, images: base64Images
       };
 
-      const response = await fetch('https://smart-ar-backend.onrender.com/api/cars', {
+      const response = await fetch('https://breeze-carsale.onrender.com/api/cars', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify(payload)
@@ -163,7 +163,7 @@ export default function ManageInventory({ onLogout }) {
     setPendingDeleteId(null);
     const token = localStorage.getItem('adminToken');
     try {
-      const response = await fetch(`https://smart-ar-backend.onrender.com/api/cars/${id}`, {
+      const response = await fetch(`https://breeze-carsale.onrender.com/api/cars/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });

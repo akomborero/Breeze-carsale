@@ -31,7 +31,7 @@ export default function FeaturedStock() {
       const cached = getCachedCars();
       if (cached) { setCars(formatCars(cached)); setLoading(false); return; }
     }
-    fetch('https://smart-ar-backend.onrender.com/api/cars')
+    fetch('https://breeze-carsale.onrender.com/api/cars')
       .then((res) => { if (!res.ok) throw new Error('Failed to fetch cars from backend'); return res.json(); })
       .then((data) => {
         if (Array.isArray(data)) {

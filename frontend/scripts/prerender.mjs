@@ -13,7 +13,7 @@ const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
 const SITE_URL = 'https://www.breezecarsale.co.zw';
-const API_BASE_URL = (process.env.API_BASE_URL || 'https://smart-ar-backend.onrender.com').replace(/\/+$/, '');
+const API_BASE_URL = (process.env.API_BASE_URL || 'https://breeze-carsale.onrender.com').replace(/\/+$/, '');
 const STATIC_ROUTES = ['/', '/cars', '/about', '/news', '/sell'];
 
 function escapeXml(value) {
