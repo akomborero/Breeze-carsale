@@ -4,6 +4,9 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown, Gauge
 import { getCachedCars, setCachedCars } from '../utils/carsCache';
 import { getPrerenderData } from '../utils/prerenderData';
 
+// Cinematic mountain-road backdrop — luxury car driving through a dramatic landscape.
+const HERO_BACKDROP = 'https://images.pexels.com/photos/12040995/pexels-photo-12040995.jpeg?auto=compress&cs=tinysrgb&w=2400';
+
 function normalizeCars(data) {
   return data.map((car) => ({
     id: car.id || car._id,
@@ -54,23 +57,19 @@ export default function HeroCard() {
 
   const nextSlide = () => setCurrentIndex((p) => (p + 1) % cars.length);
   const prevSlide = () => setCurrentIndex((p) => (p - 1 + cars.length) % cars.length);
-  const getCarImage = (car) => car.image || car.imageUrl || car.images?.[0] || car.car_images?.find((img) => img.is_primary)?.image_url || car.car_images?.[0]?.image_url || '';
 
   if (!loading && cars.length > 0) {
     const activeCar = cars[currentIndex];
     return (
       <section className="relative bg-[#0B0D0F] text-white overflow-hidden">
         <div className="absolute inset-0">
-          {cars.map((car, idx) => {
-            const imgUrl = getCarImage(car);
-            return (
+          {cars.map((car, idx) => (
               <div key={car.id || idx} className={`absolute inset-0 transition-opacity duration-1000 ${idx === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
-                {imgUrl ? <img src={imgUrl} alt={`${car.make} ${car.model}`} className="w-full h-full object-cover scale-[1.02]" /> : <div className="w-full h-full bg-[#161A1E]" />}
+                <img src={HERO_BACKDROP} alt="Luxury car on a scenic mountain road" className="w-full h-full object-cover object-center scale-[1.02]" />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D0F] via-[#0B0D0F]/70 to-[#0B0D0F]/20" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0F] via-transparent to-[#0B0D0F]/30" />
               </div>
-            );
-          })}
+          ))}
         </div>
 
         <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 min-h-[92vh] flex flex-col items-center justify-center text-center pt-28 pb-12">
@@ -122,6 +121,9 @@ export default function HeroCard() {
 
   return (
     <section className="relative bg-[#0B0D0F] text-white overflow-hidden min-h-[92vh] flex items-center">
+      <img src={HERO_BACKDROP} alt="Luxury car on a scenic mountain road" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D0F] via-[#0B0D0F]/70 to-[#0B0D0F]/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0F] via-transparent to-[#0B0D0F]/30" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,245,66,0.18),transparent_45%),radial-gradient(ellipse_at_bottom_left,rgba(255,255,255,0.08),transparent_40%)]" />
       <div className="absolute inset-0 opacity-[0.15]" style={{backgroundImage:'linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)',backgroundSize:'72px 72px'}} />
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 py-28 w-full text-center">
