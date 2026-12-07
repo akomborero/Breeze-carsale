@@ -27,7 +27,8 @@ export default function Footer() {
               <span className="w-10 h-10 rounded-xl bg-[#C8F542] text-[#0B0D0F] flex items-center justify-center font-black text-lg">B</span>
               <span className="text-2xl font-extrabold tracking-tight">Breeze <span className="text-white/45">CarDealership</span></span>
             </Link>
-            <p className="mt-5 text-sm leading-relaxed text-white/55 max-w-sm">Premium pre-owned and new vehicles in Zimbabwe. Curated inventory, transparent pricing, and a team that actually picks up the phone.</p>
+            <p className="mt-6 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#C8F542]"><span className="h-1.5 w-1.5 rounded-full bg-[#C8F542]" />Find cars for sale in and near you</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/55 max-w-sm">Premium pre-owned and new vehicles in Zimbabwe. Curated inventory, transparent pricing, and a team that actually picks up the phone.</p>
           </div>
 
           <div className="lg:col-span-2">

@@ -37,8 +37,10 @@ function SearchBar({ cars, listingType, onSearch }) {
   );
 }
 
-// Cinematic mountain-road backdrop — luxury car driving through a dramatic landscape.
-const HERO_BACKDROP = 'https://images.pexels.com/photos/12040995/pexels-photo-12040995.jpeg?auto=compress&cs=tinysrgb&w=2400';
+// Warm golden-hour hero: a premium sports car on an open road at sunset.
+// Bright and airy to match the light Breeze theme — used only when the
+// featured car itself has no photo of its own.
+const HERO_BACKDROP = 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=2400';
 
 function normalizeCars(data) {
   return data.map((car) => ({
@@ -114,18 +116,16 @@ export default function HeroCard() {
         <div className="absolute inset-0">
           {cars.map((car, idx) => (
               <div key={car.id || idx} className={`absolute inset-0 transition-opacity duration-1000 ${idx === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
-                <img src={HERO_BACKDROP} alt="Luxury car on a scenic mountain road" className="w-full h-full object-cover object-center scale-[1.02] brightness-110 saturate-105" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D0F]/85 via-[#0B0D0F]/35 to-[#0B0D0F]/5" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0F]/80 via-transparent to-[#0B0D0F]/10" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,13,15,0.28),transparent_60%)]" />
+                <img src={car.image || HERO_BACKDROP} alt={`${car.make} ${car.model}`} className="w-full h-full object-cover object-center scale-[1.02] brightness-[1.12] saturate-[1.08]" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0B0D0F]/40 via-transparent to-[#0B0D0F]/75" />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,13,15,0.38),transparent_62%)]" />
               </div>
           ))}
         </div>
 
         <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 min-h-[92vh] flex flex-col items-center justify-center text-center pt-28 pb-12">
           <div className="animate-fade-up w-full max-w-4xl">
-            <p className="text-[#C8F542] font-semibold tracking-[0.2em] uppercase text-xs md:text-sm mb-5">Find cars for sale in and near you</p>
-            <h1 className="text-[clamp(2.8rem,7vw,6rem)] font-extrabold leading-[0.95] tracking-tight">Find Your Perfect Car</h1>
+            <h1 className="text-[clamp(2.8rem,7vw,6rem)] font-extrabold leading-[0.95] tracking-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)]">Find Your Perfect Car</h1>
 
             <div className="mt-8 inline-flex items-center gap-1 bg-white/10 border border-white/10 rounded-full p-1 backdrop-blur-md">
               {['All', 'New', 'Used'].map((type) => (
@@ -166,17 +166,13 @@ export default function HeroCard() {
 
   return (
     <section className="relative bg-[#0B0D0F] text-white overflow-hidden min-h-[92vh] flex items-center">
-      <img src={HERO_BACKDROP} alt="Luxury car on a scenic mountain road" className="absolute inset-0 w-full h-full object-cover brightness-110 saturate-105" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D0F]/85 via-[#0B0D0F]/35 to-[#0B0D0F]/5" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0F]/80 via-transparent to-[#0B0D0F]/10" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,13,15,0.28),transparent_60%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(200,245,66,0.08),transparent_45%)]" />
-      <div className="absolute inset-0 opacity-[0.15]" style={{backgroundImage:'linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)',backgroundSize:'72px 72px'}} />
+      <img src={HERO_BACKDROP} alt="Premium sports car on an open road at golden hour" className="absolute inset-0 w-full h-full object-cover brightness-[1.12] saturate-[1.08]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0B0D0F]/40 via-transparent to-[#0B0D0F]/75" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,13,15,0.38),transparent_62%)]" />
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 py-28 w-full text-center">
-        <p className="text-[#C8F542] font-semibold tracking-[0.22em] uppercase text-xs mb-5">Find cars for sale in and near you</p>
-        <h1 className="text-[clamp(3rem,8.5vw,7.5rem)] font-extrabold leading-[0.9] tracking-tight">Find Your Perfect Car</h1>
+        <h1 className="text-[clamp(3rem,8.5vw,7.5rem)] font-extrabold leading-[0.9] tracking-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)]">Find Your Perfect Car</h1>
         <SearchBar cars={cars} listingType={listingType} onSearch={handleSearch} />
-        <p className="mt-8 text-lg text-white/65 max-w-xl mx-auto leading-relaxed">A curated marketplace for pre-owned and new vehicles in Zimbabwe. Transparent pricing and a buying experience that feels effortless.</p>
+        <p className="mt-8 text-lg text-white/85 max-w-xl mx-auto leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">A curated marketplace for pre-owned and new vehicles in Zimbabwe. Transparent pricing and a buying experience that feels effortless.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button onClick={() => navigate('/cars')} className="inline-flex items-center gap-2 bg-[#C8F542] text-[#0B0D0F] px-7 py-4 rounded-full font-bold text-sm hover:bg-[#d7fb6a] transition-colors">Find your next car <ArrowRight className="w-4 h-4" /></button>
           <Link to="/sell" className="inline-flex items-center gap-2 bg-white/8 text-white px-7 py-4 rounded-full font-semibold text-sm border border-white/15 hover:bg-white/12 transition-colors">Sell your car</Link>
