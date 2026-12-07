@@ -63,7 +63,7 @@ export default function CarsForSale() {
       })
       .catch((err) => {
         console.error('Error fetching cars:', err);
-        setApiError('We could not load the current inventory. Please try again or contact us directly.');
+        setApiError("We couldn't load the vehicles right now. Please try again or contact us.");
         setCars([]);
       })
       .finally(() => setLoading(false));
@@ -177,12 +177,12 @@ export default function CarsForSale() {
 
             {loading ? (
               <div className="bg-white border border-black/5 rounded-[2rem] py-24 flex flex-col items-center justify-center gap-3 text-[#5E646C] font-semibold text-sm">
-                <Loader2 className="w-5 h-5 animate-spin text-[#0B0D0F]" /> Loading live inventory...
+                <Loader2 className="w-5 h-5 animate-spin text-[#0B0D0F]" /> Finding vehicles...
               </div>
             ) : apiError || cars.length === 0 || filteredCars.length === 0 ? (
               <div className="bg-white border border-black/5 rounded-[2rem] py-20 px-8 text-center">
                 <p className="text-xl font-extrabold tracking-tight text-[#0B0D0F]">
-                  {apiError ? 'Inventory is temporarily unavailable.' : cars.length === 0 ? 'No vehicles listed right now.' : 'No vehicles match your filters.'}
+                  {apiError ? "We couldn't load the vehicles right now." : cars.length === 0 ? 'No vehicles listed right now.' : 'No vehicles match your filters.'}
                 </p>
                 <p className="mt-2 text-sm text-[#5E646C]">{apiError || cars.length === 0 ? 'Contact our team to ask about upcoming stock or a specific vehicle.' : 'Try adjusting your filters or clearing the search.'}</p>
                 <div className="mt-7 flex flex-wrap justify-center gap-3">

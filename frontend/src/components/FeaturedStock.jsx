@@ -62,7 +62,7 @@ export default function FeaturedStock() {
           setCars(formatCars(normalized));
         } else { setCars([]); }
       })
-      .catch((err) => { console.error('Error fetching cars:', err); setError('Unable to connect to live inventory.'); setCars([]); })
+      .catch((err) => { console.error('Error fetching cars:', err); setError("We couldn't load the vehicles right now."); setCars([]); })
       .finally(() => setLoading(false));
   }, [hasPrerenderData]);
 
@@ -103,7 +103,7 @@ export default function FeaturedStock() {
         </div>
 
         {loading ? (
-          <div className="py-20 flex items-center justify-center text-[#5E646C] font-semibold text-sm gap-3"><Loader2 className="w-5 h-5 animate-spin text-[#0B0D0F]" /> Loading live inventory...</div>
+          <div className="py-20 flex items-center justify-center text-[#5E646C] font-semibold text-sm gap-3"><Loader2 className="w-5 h-5 animate-spin text-[#0B0D0F]" /> Finding vehicles...</div>
         ) : error || visibleCars.length === 0 ? (
           <div className="bg-[#F5F5F2] border border-black/5 rounded-[2rem] py-16 px-6 text-center">
             <p className="text-lg font-bold text-[#0B0D0F]">{error || 'No vehicles in this category right now.'}</p>

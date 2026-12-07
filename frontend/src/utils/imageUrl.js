@@ -8,6 +8,11 @@ const LEGACY_HOSTS = [
 ];
 
 export function normalizeImageUrl(value) {
+  // A freshly posted car returns its photos as objects ({ image_url, ... }),
+  // while listings return plain URL strings — accept both.
+  if (value && typeof value === 'object') {
+    value = value.image_url || value.url || value.path || value.secure_url || '';
+  }
   if (typeof value !== 'string') return '';
   const src = value.trim();
   if (!src) return '';

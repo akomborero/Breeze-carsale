@@ -375,8 +375,8 @@ export default function ManageInventory({ onLogout }) {
             <section className="admin-enter overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-[0_1px_2px_rgba(11,13,15,0.02)]">
               <div className="flex flex-col gap-4 border-b border-black/5 px-6 py-6 md:px-8 md:flex-row md:items-center md:justify-between">
                 <div>
-                  <h2 className="text-2xl font-extrabold tracking-tight text-[#0B0D0F]">Live inventory</h2>
-                  <p className="mt-1 text-sm text-[#5E646C]">{fleet.length} vehicle{fleet.length !== 1 ? 's' : ''} from the connected backend.</p>
+                  <h2 className="text-2xl font-extrabold tracking-tight text-[#0B0D0F]">Your vehicles</h2>
+                  <p className="mt-1 text-sm text-[#5E646C]">{fleet.length} vehicle{fleet.length !== 1 ? 's' : ''} in your showroom.</p>
                 </div>
                 <div className="relative w-full md:w-72">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5E646C]" />
