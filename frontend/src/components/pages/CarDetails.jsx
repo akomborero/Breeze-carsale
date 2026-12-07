@@ -33,7 +33,14 @@ export default function CarDetails() {
       try {
         setError(null);
         const response = await fetch(`https://breeze-carsale.onrender.com/api/cars/${id}`);
-        if (!response.ok) throw new Error('Vehicle details could not be loaded.');
+        if (!response.ok) {
+          // Deleted from the database — never keep showing a cached copy.
+          if (response.status === 404 && isActive) {
+            setCar(null);
+            setError('This vehicle is no longer available.');
+          }
+          throw new Error('Vehicle details could not be loaded.');
+        }
         const data = await response.json();
         if (isActive) setCar(data);
       } catch (err) {

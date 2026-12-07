@@ -1,6 +1,8 @@
 import { normalizeImageUrl } from './imageUrl';
 
-export const CACHE_KEY = 'breeze_carsale_cache';
+// v2: bumped to drop stale cached listings (e.g. deleted test cars) from
+// visitors' browsers — the database is the only source of truth now.
+export const CACHE_KEY = 'breeze_carsale_cache_v2';
 export const CACHE_TTL = 1000 * 60 * 60; // 1 hour
 
 export function getCachedCars() {

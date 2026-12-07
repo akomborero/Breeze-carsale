@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Gauge, Fuel, Settings2 } from 'lucide-react';
-import { getCachedCars, setCachedCars } from '../utils/carsCache';
+import { clearCachedCars, getCachedCars, setCachedCars } from '../utils/carsCache';
 import { getPrerenderData } from '../utils/prerenderData';
 import { normalizeImageUrl } from '../utils/imageUrl';
 
@@ -65,9 +65,10 @@ export default function HeroCard() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Cache is only a placeholder — always verify against the database.
     if (!hasPrerenderData) {
       const cached = getCachedCars();
-      if (cached) { setCars(cached); setLoading(false); return; }
+      if (cached) setCars(cached);
     }
     fetch('https://breeze-carsale.onrender.com/api/cars')
       .then((res) => res.json())
@@ -76,6 +77,10 @@ export default function HeroCard() {
           const normalized = normalizeCars(data);
           setCars(normalized);
           try { setCachedCars(normalized); } catch { /* cache unavailable */ }
+        } else {
+          // Database has no cars — show none (fallback hero), drop stale cache.
+          setCars([]);
+          try { clearCachedCars(); } catch { /* cache unavailable */ }
         }
       })
       .catch((err) => console.error('Error fetching cars:', err))

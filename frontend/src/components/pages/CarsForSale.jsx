@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Loader2, Search, SlidersHorizontal, Gauge, Settings2, Fuel, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { Loader2, Search, SlidersHorizontal, ArrowUpRight, MessageCircle } from 'lucide-react';
+import CarCard from '../CarCard';
 import Seo from '../Seo';
 import PageHero from '../PageHero';
 import { getCachedCars, setCachedCars, clearCachedCars } from '../../utils/carsCache';
@@ -25,6 +26,8 @@ function normalizeCars(data) {
       mileage: car.mileage || 'N/A',
       transmission: car.transmission || 'Automatic',
       fuel: car.fuel || 'Petrol',
+      description: car.description || '',
+      status: car.status || 'available',
       image: normalizeImageUrl(primaryImg),
     };
   });
@@ -47,9 +50,11 @@ export default function CarsForSale() {
   const [condition, setCondition] = useState(searchParams.get('condition') || 'all');
 
   useEffect(() => {
+    // Cache is only an instant placeholder — the database (live fetch below)
+    // is always the source of truth. If the database has no cars, none show.
     if (!hasPrerenderData) {
       const cached = getCachedCars();
-      if (cached) { setCars(cached); setLoading(false); return; }
+      if (cached) setCars(cached);
     }
     fetch('https://breeze-carsale.onrender.com/api/cars')
       .then((res) => { if (!res.ok) throw new Error('Inventory request failed'); return res.json(); })
@@ -59,7 +64,10 @@ export default function CarsForSale() {
           const formatted = normalizeCars(data);
           setCars(formatted);
           setCachedCars(formatted);
-        } else { setCars([]); }
+        } else {
+          setCars([]);
+          clearCachedCars();
+        }
       })
       .catch((err) => {
         console.error('Error fetching cars:', err);
@@ -195,33 +203,9 @@ export default function CarsForSale() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredCars.map((car) => (
-                  <Link key={car.id} to={`/cars/${car.id}`} className="group bg-white border border-black/5 rounded-[1.75rem] overflow-hidden hover:shadow-[0_24px_70px_rgba(11,13,15,0.1)] hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#ECEEE9]">
-                      {car.image ? (
-                        <img src={car.image} alt={`${car.year !== 'N/A' ? `${car.year} ` : ''}${car.make} ${car.model} at Breeze CarDealership`} className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[#5E646C] text-sm font-semibold">Photo unavailable</div>
-                      )}
-                      {car.year && car.year !== 'N/A' && <span className="absolute top-4 left-4 rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[11px] font-bold">{car.year}</span>}
-                      <span className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-[#0B0D0F] text-white flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all"><ArrowUpRight className="w-4 h-4" /></span>
-                    </div>
-                    <div className="p-6 flex-1 flex flex-col">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5E646C]">{car.make}</p>
-                      <h3 className="mt-1 text-xl font-extrabold tracking-tight text-[#0B0D0F]">{car.model}</h3>
-                      <div className="mt-5 grid grid-cols-3 gap-2">
-                        <span className="flex flex-col items-center gap-1 rounded-xl bg-[#F5F5F2] py-3 text-[10px] font-semibold text-[#5E646C]"><Gauge className="w-4 h-4" />{car.mileage === 'N/A' ? 'N/A' : typeof car.mileage === 'number' ? `${car.mileage.toLocaleString()}` : car.mileage}</span>
-                        <span className="flex flex-col items-center gap-1 rounded-xl bg-[#F5F5F2] py-3 text-[10px] font-semibold text-[#5E646C]"><Settings2 className="w-4 h-4" />{car.transmission}</span>
-                        <span className="flex flex-col items-center gap-1 rounded-xl bg-[#F5F5F2] py-3 text-[10px] font-semibold text-[#5E646C]"><Fuel className="w-4 h-4" />{car.fuel}</span>
-                      </div>
-                      <div className="mt-auto pt-6 flex items-end justify-between">
-                        <div><span className="block text-[10px] font-bold uppercase tracking-widest text-[#5E646C]">Price</span><span className="text-2xl font-extrabold tracking-tight">${car.price.toLocaleString()}</span></div>
-                        <span className="text-xs font-bold text-[#5E646C] group-hover:text-[#0B0D0F] transition-colors">View details</span>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+                {filteredCars.map((car, index) => (
+                  <CarCard key={car.id} car={car} featured={index === 0} />
+                ))}              </div>
             )}
           </div>
         </div>

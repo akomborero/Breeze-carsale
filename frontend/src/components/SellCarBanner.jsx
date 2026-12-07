@@ -21,20 +21,20 @@ export default function SellCarBanner() {
           </div>
         </div>
 
-        <div className="relative bg-[#EEF0FF] p-10 md:p-14 flex flex-col justify-center">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(47,107,255,0.12),transparent_50%)] pointer-events-none" />
-          <p className="relative text-xs font-bold uppercase tracking-[0.24em] text-[#2F6BFF] mb-4">Sell with Breeze CarDealership</p>
+        <div className="relative bg-[#F5F5F2] p-10 md:p-14 flex flex-col justify-center">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(200,245,66,0.16),transparent_50%)] pointer-events-none" />
+          <p className="relative inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#0B0D0F] mb-4"><span className="w-2 h-2 rounded-full bg-[#0B0D0F]" />Sell with Breeze CarDealership</p>
           <h2 className="relative text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B0D0F] leading-[1.05]">Get A Fair Price For Your Car — Sell To Us Today</h2>
           <p className="relative mt-5 text-sm md:text-base leading-relaxed text-[#5E646C] max-w-lg">We are committed to providing our customers with exceptional service, competitive pricing, and a wide range of options.</p>
           <ul className="relative mt-8 space-y-3">
             {points.map((point) => (
               <li key={point} className="flex items-center gap-3 text-sm font-semibold text-[#0B0D0F]">
-                <span className="w-6 h-6 rounded-full bg-[#2F6BFF] text-white flex items-center justify-center shrink-0"><Check className="w-3.5 h-3.5" /></span>
+                <span className="w-6 h-6 rounded-full bg-[#0B0D0F] text-[#C8F542] flex items-center justify-center shrink-0"><Check className="w-3.5 h-3.5" /></span>
                 {point}
               </li>
             ))}
           </ul>
-          <Link to="/sell" className="relative mt-10 inline-flex items-center justify-center self-start bg-[#2F6BFF] text-white px-7 py-4 rounded-xl font-bold text-sm hover:bg-[#1f55d6] transition-colors shadow-[0_12px_30px_rgba(47,107,255,0.25)]">
+          <Link to="/sell" className="relative mt-10 inline-flex items-center justify-center self-start bg-[#C8F542] text-[#0B0D0F] px-7 py-4 rounded-xl font-extrabold text-sm hover:bg-[#d7fb6a] transition-colors shadow-[0_12px_30px_rgba(200,245,66,0.35)]">
             Get Started
           </Link>
         </div>

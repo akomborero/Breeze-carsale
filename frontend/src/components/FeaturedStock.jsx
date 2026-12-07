@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Loader2, Gauge, Fuel, Settings2 } from 'lucide-react';
-import { getCachedCars, setCachedCars } from '../utils/carsCache';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import CarCard from './CarCard';
+import { clearCachedCars, getCachedCars, setCachedCars } from '../utils/carsCache';
 import { getPrerenderData } from '../utils/prerenderData';
 import { normalizeImageUrl } from '../utils/imageUrl';
 
@@ -10,7 +11,10 @@ const TABS = ['In Stock', 'New Cars', 'Used Cars'];
 function formatCars(data) {
   return data.map((car) => ({
     id: car.id,
-    title: `${car.make || ''} ${car.model || ''}`.trim() || 'UNTITLED CAR',
+    make: car.make || '',
+    model: car.model || '',
+    status: car.status || 'available',
+    title: `${car.make || ''} ${car.model || ''}`.trim() || 'Vehicle',
     price: car.price ? `$${Number(car.price).toLocaleString()}` : '$0',
     priceValue: Number(car.price) || 0,
     year: car.year && car.year !== 0 && car.year !== '0' ? car.year : 'N/A',
@@ -20,13 +24,6 @@ function formatCars(data) {
     fuel: car.fuel || '',
     description: car.description || '',
   }));
-}
-
-function badgeFor(car, index) {
-  if (index === 0) return { label: 'Great Price', cls: 'bg-emerald-500 text-white' };
-  if (String(car.mileage) !== '' && Number(car.mileage) < 30000) return { label: 'Low Mileage', cls: 'bg-blue-600 text-white' };
-  if (String(car.year) !== 'N/A' && Number(car.year) >= 2023) return { label: 'New Arrival', cls: 'bg-violet-600 text-white' };
-  return null;
 }
 
 export default function FeaturedStock() {
@@ -39,9 +36,10 @@ export default function FeaturedStock() {
   const sliderRef = useRef(null);
 
   useEffect(() => {
+    // Cache is only a placeholder — always verify against the database.
     if (!hasPrerenderData) {
       const cached = getCachedCars();
-      if (cached) { setCars(formatCars(cached)); setLoading(false); return; }
+      if (cached) setCars(formatCars(cached));
     }
     fetch('https://breeze-carsale.onrender.com/api/cars')
       .then((res) => { if (!res.ok) throw new Error('Failed to fetch cars from backend'); return res.json(); })
@@ -56,9 +54,16 @@ export default function FeaturedStock() {
             mileage: car.mileage || 'N/A',
             transmission: car.transmission || 'Automatic',
             fuel: car.fuel || 'Petrol',
+            description: car.description || '',
+            status: car.status || 'available',
             image: normalizeImageUrl(car.image || car.imageUrl || car.images?.[0] || car.car_images?.find((img) => img.is_primary)?.image_url || car.car_images?.[0]?.image_url || ''),
           }));
-          try { setCachedCars(normalized); } catch { /* cache unavailable */ }
+          if (normalized.length === 0) {
+            // Database has no cars — show none and drop any stale cache.
+            try { clearCachedCars(); } catch { /* cache unavailable */ }
+          } else {
+            try { setCachedCars(normalized); } catch { /* cache unavailable */ }
+          }
           setCars(formatCars(normalized));
         } else { setCars([]); }
       })
@@ -113,30 +118,11 @@ export default function FeaturedStock() {
         ) : (
           <>
             <div ref={sliderRef} className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {visibleCars.map((car, index) => {
-                const badge = badgeFor(car, index);
-                return (
-                  <Link key={car.id} to={`/cars/${car.id}`} className="group shrink-0 w-[290px] md:w-[320px] snap-start">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#ECEEE9]">
-                      {car.image ? <img src={car.image} alt={car.title} className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700" /> : <div className="w-full h-full flex items-center justify-center text-[#5E646C] text-sm font-semibold">No image</div>}
-                      {badge && <span className={`absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold ${badge.cls}`}>{badge.label}</span>}
-                    </div>
-                    <div className="pt-4">
-                      <h3 className="text-base font-bold text-[#0B0D0F] truncate">{car.title}</h3>
-                      <p className="mt-1 text-xs text-[#5E646C] truncate">{car.description || `${car.year} · Breeze CarDealership`}</p>
-                      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#5E646C] font-medium">
-                        {car.mileage && <span className="inline-flex items-center gap-1"><Gauge className="w-3.5 h-3.5" />{Number(car.mileage).toLocaleString()} Mi</span>}
-                        {car.fuel && <span className="inline-flex items-center gap-1"><Fuel className="w-3.5 h-3.5" />{car.fuel}</span>}
-                        {car.transmission && <span className="inline-flex items-center gap-1"><Settings2 className="w-3.5 h-3.5" />{car.transmission}</span>}
-                      </div>
-                      <div className="mt-4 flex items-center justify-between">
-                        <span className="text-xl font-extrabold tracking-tight text-[#0B0D0F]">{car.price}</span>
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#2F6BFF] group-hover:gap-2 transition-all">View Details <ArrowUpRight className="w-3.5 h-3.5" /></span>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
+              {visibleCars.map((car, index) => (
+                <div key={car.id} className="w-[320px] shrink-0 snap-start">
+                  <CarCard car={car} featured={index === 0} />
+                </div>
+              ))}
             </div>
             <div className="flex gap-2 mt-6">
               <button onClick={() => slide(-1)} aria-label="Previous vehicles" className="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center text-[#0B0D0F] hover:bg-[#0B0D0F] hover:text-white transition-colors"><ChevronLeft className="w-4 h-4" /></button>

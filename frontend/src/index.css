@@ -1,5 +1,11 @@
 ﻿@import "tailwindcss";
 
+/*
+ * Breeze palette — strict, do not add new hues.
+ * Brand: ink #0B0D0F + warm surface #F5F5F2/white + muted #5E646C + ONE accent lime #C8F542.
+ * Functional exceptions only: WhatsApp green #25D366, rating stars amber,
+ * and red solely for errors / destructive actions.
+ */
 :root {
   --breeze-bg: #F5F5F2;
   --breeze-surface: #FFFFFF;

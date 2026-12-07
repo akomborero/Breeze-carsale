@@ -43,12 +43,12 @@ function StatCard({ icon: Icon, label, value, hint, accent = false }) {
 function StatusBadge({ status }) {
   const styles = {
     available: 'bg-[#C8F542]/20 text-[#0B0D0F]',
-    reserved: 'bg-amber-50 text-amber-700',
+    reserved: 'bg-[#F5F5F2] text-[#0B0D0F]',
     sold: 'bg-black/5 text-[#5E646C]',
   };
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold capitalize ${styles[status] || styles.available}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${status === 'sold' ? 'bg-[#5E646C]/40' : status === 'reserved' ? 'bg-amber-500' : 'bg-[#7FAF00]'}`} />
+      <span className={`w-1.5 h-1.5 rounded-full ${status === 'sold' ? 'bg-[#5E646C]/40' : status === 'reserved' ? 'bg-[#0B0D0F]' : 'bg-[#7FAF00]'}`} />
       {status}
     </span>
   );
