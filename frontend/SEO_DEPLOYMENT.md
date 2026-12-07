@@ -34,7 +34,7 @@ and return a genuine 404.
 
 `src/utils/seoData.js` builds all vehicle SEO values from real API fields only:
 
-- Title: `<year> <make> <model> for Sale in Harare, Zimbabwe | Breeze CarSale`.
+- Title: `<year> <make> <model> for Sale in Gweru, Zimbabwe | Breeze CarDealership`.
   Missing fields are omitted rather than invented.
 - Description: real price, mileage, transmission, fuel and the supplied
   description, with a contact call to action.

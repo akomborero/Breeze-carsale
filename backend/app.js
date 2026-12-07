@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import carRoutes from './routes/carRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import enquiryRoutes from './routes/enquiryRoutes.js';
 import { CORS_ORIGIN } from './config/env.js';
 import { query } from './config/db.js';
 
@@ -25,5 +26,6 @@ app.get('/health', async (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/cars', carRoutes);
+app.use('/api/enquiries', enquiryRoutes);
 
 export default app;

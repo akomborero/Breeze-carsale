@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Loader2, AlertCircle } from 'lucide-react';
 import { getCachedCars } from '../../utils/carsCache';
 import { getPrerenderData } from '../../utils/prerenderData';
-import { normalizeImageUrl } from '../../utils/imageUrl';
+import { API_BASE_URL, normalizeImageUrl } from '../../utils/imageUrl';
 import {
   vehicleTitle,
   vehicleDescription,
@@ -25,6 +25,9 @@ export default function CarDetails() {
   const [error, setError] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
   const [reviews, setReviews] = useState([]);
+  const [reviewLoading, setReviewLoading] = useState(true);
+  const [reviewSending, setReviewSending] = useState(false);
+  const [reviewError, setReviewError] = useState('');
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -94,6 +97,27 @@ export default function CarDetails() {
     return () => { isActive = false; };
   }, [id, prerenderCar]);
 
+  useEffect(() => {
+    if (!id) return undefined;
+    let isActive = true;
+    setReviewLoading(true);
+
+    fetch(`${API_BASE_URL}/api/cars/${id}/reviews`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (isActive) setReviews(Array.isArray(data) ? data : []);
+      })
+      .catch((err) => {
+        console.error('Error loading reviews:', err);
+        if (isActive) setReviewError('Reviews could not be loaded right now.');
+      })
+      .finally(() => {
+        if (isActive) setReviewLoading(false);
+      });
+
+    return () => { isActive = false; };
+  }, [id]);
+
   // Updated Helper: Safely parses car_images, handles Base64 formatting, and appends prefixes
   const extractImageUrls = (data) => {
     if (!data) return [];
@@ -159,13 +183,39 @@ export default function CarDetails() {
     ? selectedImage
     : galleryImages[0] || 'https://placehold.co/800x600/e2e8f0/1e293b?text=No+Image+Available';
 
-  const handleReviewSubmit = (e) => {
+  const handleReviewSubmit = async (e) => {
     e.preventDefault();
     if (!formData.fullName || !formData.comment) return;
 
-    setReviews([formData, ...reviews]);
-    setFormData({ fullName: '', email: '', rating: '5', comment: '' });
+    setReviewSending(true);
+    setReviewError('');
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/cars/${id}/reviews`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          email: formData.email,
+          rating: Number(formData.rating),
+          comment: formData.comment,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not publish your review.');
+
+      setReviews((prev) => [data.review, ...prev]);
+      setFormData({ fullName: '', email: '', rating: '5', comment: '' });
+    } catch (error) {
+      setReviewError(error.message || 'Could not publish your review.');
+    } finally {
+      setReviewSending(false);
+    }
   };
+
+  const averageRating = reviews.length
+    ? (reviews.reduce((sum, review) => sum + Number(review.rating), 0) / reviews.length).toFixed(1)
+    : null;
 
   if (loading) {
     return (
@@ -200,7 +250,7 @@ export default function CarDetails() {
 
   const whatsappNumber = car.whatsappNumber || '263771716547';
   const whatsappMessage = encodeURIComponent(
-    `Hi, I am interested in the ${car.year || ''} ${car.make} ${car.model} listed for ${formattedPrice} on Breeze CarSale.`
+    `Hi, I am interested in the ${car.year || ''} ${car.make} ${car.model} listed for ${formattedPrice} on Breeze CarDealership.`
   );
 
   return (
@@ -316,10 +366,16 @@ export default function CarDetails() {
         {/* Reviews */}
         <div className="pt-12 border-t border-neutral-200 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 bg-neutral-50/80 rounded-3xl p-8 border border-neutral-100 space-y-6">
-            <h2 className="text-2xl font-black italic uppercase tracking-tight">ADD A PRIVATE NOTE</h2>
+            <h2 className="text-2xl font-black italic uppercase tracking-tight">ADD A REVIEW</h2>
             <p className="text-[11px] leading-relaxed text-neutral-500 font-medium">
-              Notes are saved only in this browser for your own reference. They are not published and are not sent to Breeze CarSale.
+              Share your experience with this vehicle. Your review is published on this listing for other buyers.
             </p>
+            {reviewError && (
+              <div className="flex items-start gap-2 rounded-xl border border-red-100 bg-red-50 p-3 text-[11px] font-medium text-red-700">
+                <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                <span>{reviewError}</span>
+              </div>
+            )}
             <form onSubmit={handleReviewSubmit} className="space-y-4">
               <div className="space-y-1">
                 <label className="text-[10px] font-black uppercase tracking-wider text-neutral-500">FULL NAME</label>
@@ -348,12 +404,11 @@ export default function CarDetails() {
                   onChange={(e) => setFormData({ ...formData, rating: e.target.value })}
                   className="w-full bg-white border border-neutral-200 rounded-xl px-4 py-3 text-xs font-extrabold focus:outline-none focus:border-black"
                 >
-                  <option value="5">★★★★★ EXCELLENT</option>
-                  <option value="4">★★★★☆ GOOD</option>
-                  <option value="3">★★★☆☆ AVERAGE</option>
-                  <option value="2">★★☆☆☆ POOR</option>
-                  <option value="1">★☆☆☆☆ TERRIBLE</option>
-                </select>
+                  <option value="5">5 — Excellent</option>
+                  <option value="4">4 — Good</option>
+                  <option value="3">3 — Average</option>
+                  <option value="2">2 — Poor</option>
+                  <option value="1">1 — Terrible</option>                </select>
               </div>
               <div className="space-y-1">
                 <label className="text-[10px] font-black uppercase tracking-wider text-neutral-500">COMMENT</label>
@@ -367,29 +422,51 @@ export default function CarDetails() {
               </div>
               <button
                 type="submit"
-                className="w-full py-4 bg-black text-white text-xs font-black uppercase tracking-wider rounded-2xl hover:bg-neutral-800 transition-colors cursor-pointer"
+                disabled={reviewSending}
+                className="w-full py-4 bg-black text-white text-xs font-black uppercase tracking-wider rounded-2xl hover:bg-neutral-800 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
               >
-                SAVE NOTE LOCALLY
+                {reviewSending ? (
+                  <span className="inline-flex items-center justify-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> PUBLISHING…</span>
+                ) : (
+                  'PUBLISH REVIEW'
+                )}
               </button>
             </form>
           </div>
 
           <div className="lg:col-span-7 space-y-6">
-            <h2 className="text-2xl font-black italic uppercase tracking-tight">YOUR NOTES</h2>
-            {reviews.length === 0 ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-2xl font-black italic uppercase tracking-tight">REVIEWS</h2>
+              {averageRating && (
+                <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-xs font-bold text-amber-700">
+                  <span className="text-amber-500">★</span> {averageRating} · {reviews.length} review{reviews.length !== 1 ? 's' : ''}
+                </span>
+              )}
+            </div>
+
+            {reviewLoading ? (
+              <div className="flex items-center justify-center gap-2 rounded-3xl border border-neutral-200 p-12 text-center text-xs font-semibold text-neutral-400">
+                <Loader2 className="h-4 w-4 animate-spin" /> Loading reviews...
+              </div>
+            ) : reviews.length === 0 ? (
               <div className="border border-dashed border-neutral-200 rounded-3xl p-12 text-center text-xs font-semibold text-neutral-400">
-                No notes yet. Add a private note for your own reference.
+                No reviews yet. Be the first to share your experience.
               </div>
             ) : (
               <div className="space-y-4">
-                {reviews.map((rev, index) => (
-                  <div key={index} className="bg-white border border-neutral-100 rounded-2xl p-6 space-y-2 shadow-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="font-extrabold text-xs text-black">{rev.fullName}</span>
-                      <span className="text-xs text-amber-500">{'★'.repeat(Number(rev.rating))}</span>
+                {reviews.map((review) => (
+                  <div key={review.id} className="bg-white border border-neutral-100 rounded-2xl p-6 space-y-2 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-extrabold text-xs text-black">{review.full_name}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-xs text-amber-500">{'★'.repeat(Number(review.rating))}{'☆'.repeat(5 - Number(review.rating))}</span>
+                        <span className="text-[10px] font-semibold text-neutral-400">
+                          {review.created_at ? new Date(review.created_at).toLocaleDateString() : ''}
+                        </span>
+                      </div>
                     </div>
                     <p className="text-xs text-neutral-600 leading-relaxed font-medium">
-                      {rev.comment}
+                      {review.comment}
                     </p>
                   </div>
                 ))}

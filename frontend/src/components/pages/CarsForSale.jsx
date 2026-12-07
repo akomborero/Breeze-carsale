@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import Seo from '../Seo';
 import { getCachedCars, setCachedCars, clearCachedCars } from '../../utils/carsCache';
@@ -36,14 +36,18 @@ function normalizeCars(data) {
 export default function CarsForSale() {
   const prerenderCars = getPrerenderData()?.cars;
   const hasPrerenderData = Array.isArray(prerenderCars);
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   const [cars, setCars] = useState(() => (hasPrerenderData ? normalizeCars(prerenderCars) : []));
   const [loading, setLoading] = useState(!hasPrerenderData);
   const [apiError, setApiError] = useState('');
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedMake, setSelectedMake] = useState('All');
-  const [maxPrice, setMaxPrice] = useState('50000');
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
+  const [selectedMake, setSelectedMake] = useState(searchParams.get('make') || 'All');
+  const [maxPrice, setMaxPrice] = useState(searchParams.get('maxPrice') || '50000');
+  const [maxMileage, setMaxMileage] = useState(searchParams.get('maxMileage') || '');
+  const [condition, setCondition] = useState(searchParams.get('condition') || 'all');
 
   useEffect(() => {
     // Prerendered pages already contain genuine inventory in their HTML and
@@ -90,15 +94,19 @@ export default function CarsForSale() {
     const matchesSearch = fullTitle.includes(searchQuery.toLowerCase());
     const matchesMake = selectedMake === 'All' || car.make.toLowerCase() === selectedMake.toLowerCase();
     const matchesPrice = car.price <= Number(maxPrice);
+    const matchesMileage = !maxMileage || (Number(car.mileage) || 0) <= Number(maxMileage);
+    const carYear = Number(car.year);
+    const matchesCondition = condition === 'all'
+      || (condition === 'new' ? carYear >= 2023 : !carYear || carYear < 2023);
 
-    return matchesSearch && matchesMake && matchesPrice;
+    return matchesSearch && matchesMake && matchesPrice && matchesMileage && matchesCondition;
   });
 
   return (
     <div className="min-h-screen bg-white text-black py-10 px-6 md:px-12 font-sans">
       <Seo
-        title="Cars For Sale — Breeze CarSale"
-        description="Browse vehicles currently listed by Breeze CarSale in Harare, Zimbabwe. Contact our team to confirm availability, specifications and next steps."
+        title="Cars For Sale — Breeze CarDealership"
+        description="Browse vehicles currently listed by Breeze CarDealership in Gweru, Zimbabwe. Contact our team to confirm availability, specifications and next steps."
         url="/cars"
         schema={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Cars for Sale', url: '/cars' }])}
       />
@@ -111,7 +119,7 @@ export default function CarsForSale() {
             CARS FOR SALE
           </h1>
           <p className="max-w-2xl text-xs font-medium leading-relaxed text-neutral-500 md:text-sm">
-            Browse the vehicles currently listed by Breeze CarSale in Harare, Zimbabwe. Contact our team to confirm availability and arrange a viewing.
+            Browse the vehicles currently listed by Breeze CarDealership in Gweru, Zimbabwe. Contact our team to confirm availability and arrange a viewing.
           </p>
         </div>
 
@@ -123,9 +131,11 @@ export default function CarsForSale() {
             <div className="flex items-center justify-between">
               <h2 className="text-xs font-black uppercase tracking-wider text-black">FILTER</h2>
               <button 
-                onClick={() => { 
-                  setSearchQuery(''); setSelectedMake('All'); setMaxPrice('50000'); setApiError('');
+                onClick={() => {
+                  setSearchQuery(''); setSelectedMake('All'); setMaxPrice('50000');
+                  setMaxMileage(''); setCondition('all'); setApiError('');
                   clearCachedCars();
+                  navigate('/cars', { replace: true });
                 }}
                 className="text-[10px] font-bold text-purple-700 hover:underline cursor-pointer"
               >
@@ -158,6 +168,35 @@ export default function CarsForSale() {
                     {make === 'All' ? 'All Makes' : make}
                   </option>
                 ))}
+              </select>
+            </div>
+
+            {/* Mileage Filter */}
+            <div className="space-y-1">
+              <label className="text-[10px] font-black uppercase tracking-wider text-neutral-400">MAX MILEAGE</label>
+              <select
+                value={maxMileage}
+                onChange={(e) => setMaxMileage(e.target.value)}
+                className="w-full bg-white border border-neutral-200 rounded-xl px-4 py-2.5 text-xs font-extrabold focus:outline-none focus:border-black"
+              >
+                <option value="">Any mileage</option>
+                <option value="30000">Under 30,000 km</option>
+                <option value="60000">Under 60,000 km</option>
+                <option value="100000">Under 100,000 km</option>
+              </select>
+            </div>
+
+            {/* Condition Filter */}
+            <div className="space-y-1">
+              <label className="text-[10px] font-black uppercase tracking-wider text-neutral-400">CONDITION</label>
+              <select
+                value={condition}
+                onChange={(e) => setCondition(e.target.value)}
+                className="w-full bg-white border border-neutral-200 rounded-xl px-4 py-2.5 text-xs font-extrabold focus:outline-none focus:border-black"
+              >
+                <option value="all">All vehicles</option>
+                <option value="new">Newer (2023+)</option>
+                <option value="used">Pre-owned</option>
               </select>
             </div>
 
@@ -252,7 +291,7 @@ export default function CarsForSale() {
                         {car.image ? (
                           <img
                             src={car.image}
-                            alt={`${car.year !== 'N/A' ? `${car.year} ` : ''}${car.make} ${car.model} at Breeze CarSale`}
+                            alt={`${car.year !== 'N/A' ? `${car.year} ` : ''}${car.make} ${car.model} at Breeze CarDealership`}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         ) : (

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { DollarSign, ShieldCheck, Zap, CheckCircle2, ArrowRight } from 'lucide-react';
+import { DollarSign, ShieldCheck, Zap, CheckCircle2, ArrowRight, Loader2, AlertCircle } from 'lucide-react';
+import { API_BASE_URL } from '../../utils/imageUrl';
 import Seo from '../Seo';
 import { breadcrumbSchema } from '../../utils/seoData';
 import Breadcrumbs from '../Breadcrumbs';
@@ -18,14 +19,32 @@ export default function SellYourCar() {
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    setIsSending(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/enquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not send your enquiry. Please try again.');
+      setIsSubmitted(true);
+    } catch (error) {
+      setSubmitError(error.message || 'Could not send your enquiry. Please try again.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   // Construct direct WhatsApp message with form details
@@ -44,7 +63,7 @@ export default function SellYourCar() {
     <div className="min-h-screen bg-white text-black py-12 px-6 md:px-12 font-sans">
       <Seo
         title="Sell Your Car"
-        description="Enquire about selling or consigning your vehicle with Breeze CarSale in Harare."
+        description="Enquire about selling or consigning your vehicle with Breeze CarDealership in Gweru."
         url="/sell"
         schema={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Sell Your Car', url: '/sell' }])}
       />
@@ -56,7 +75,7 @@ export default function SellYourCar() {
             <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Sell Your Car', url: '/sell' }]} />
           </div>
           <span className="text-xs font-black uppercase tracking-widest text-neutral-400">
-            BREEZE CARSALE VALUATION & CONSIGNMENT
+            BREEZE CARDEALERSHIP VALUATION & CONSIGNMENT
           </span>
           <h1 className="text-4xl md:text-6xl font-black italic uppercase tracking-tight">
             SELL OR TRADE <span className="text-neutral-400">YOUR CAR</span>
@@ -107,9 +126,9 @@ export default function SellYourCar() {
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <div className="space-y-2">
-                <h2 className="text-2xl font-black italic uppercase">Ready to Send Your Enquiry?</h2>
+                <h2 className="text-2xl font-black italic uppercase">Enquiry Received</h2>
                 <p className="text-xs text-neutral-500 max-w-md mx-auto">
-                  Your enquiry has been prepared. Send it directly to our team on WhatsApp, or go back and edit the details first.
+                  Thank you. We have saved your vehicle details and our team will be in touch. You can also send the same details straight to WhatsApp.
                 </p>
               </div>
 
@@ -132,7 +151,14 @@ export default function SellYourCar() {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-8">
+            <>
+              {submitError && (
+                <div className="mb-6 flex items-start gap-3 rounded-2xl border border-red-100 bg-red-50 p-4 text-sm text-red-700">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{submitError}</span>
+                </div>
+              )}
+              <form onSubmit={handleSubmit} className="space-y-8">
               <div className="border-b border-neutral-200 pb-4">
                 <h2 className="text-lg font-black italic uppercase tracking-tight">1. VEHICLE DETAILS</h2>
               </div>
@@ -264,11 +290,17 @@ export default function SellYourCar() {
 
               <button
                 type="submit"
-                className="w-full bg-black text-white font-black text-xs uppercase tracking-widest py-4 rounded-full hover:bg-neutral-800 transition-all cursor-pointer shadow-lg"
+                disabled={isSending}
+                className="w-full bg-black text-white font-black text-xs uppercase tracking-widest py-4 rounded-full hover:bg-neutral-800 transition-all cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
               >
-                REVIEW &amp; SEND ENQUIRY &rarr;
+                {isSending ? (
+                  <span className="inline-flex items-center justify-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> SENDING ENQUIRY…</span>
+                ) : (
+                  <>SEND ENQUIRY &rarr;</>
+                )}
               </button>
-            </form>
+              </form>
+            </>
           )}
         </div>
 

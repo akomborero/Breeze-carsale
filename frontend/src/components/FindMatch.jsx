@@ -5,7 +5,7 @@ const LINKS = [
   { label: 'Browse Inventory', desc: 'Every car, one place', to: '/cars', icon: Car },
   { label: 'Sell Your Car', desc: 'Get a fair valuation', to: '/sell', icon: BadgeDollarSign },
   { label: 'News & Journal', desc: 'Stories & updates', to: '/news', icon: Newspaper },
-  { label: 'About Breeze', desc: 'Who we are', to: '/about', icon: Building2 },
+  { label: 'About Breeze CarDealership', desc: 'Who we are', to: '/about', icon: Building2 },
 ];
 
 export default function FindMatch() {

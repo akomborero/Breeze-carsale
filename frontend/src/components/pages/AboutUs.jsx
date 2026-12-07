@@ -6,7 +6,7 @@ import { websiteSchema, breadcrumbSchema } from '../../utils/seoData';
 import Breadcrumbs from '../Breadcrumbs';
 
 const facts = [
-  { value: 'Harare, Zimbabwe', label: 'Where we are' },
+  { value: 'Gweru, Zimbabwe', label: 'Where we are' },
   { value: 'Pre-owned & new', label: 'What we list' },
   { value: 'Clearly listed', label: 'How we price' },
   { value: 'Direct enquiries', label: 'How we work' },
@@ -16,7 +16,7 @@ const values = [
   { icon: ShieldCheck, title: 'Considered inventory', desc: 'Every vehicle we list is one we would enquire about ourselves. We share the details we have, and we tell you when we need to check something.' },
   { icon: Sparkles, title: 'Clarity over cleverness', desc: 'Prices are shown on each listing. We would rather give you a straight answer than a sales pitch.' },
   { icon: MessageCircle, title: 'A real conversation', desc: 'You speak with our team directly. Ask about availability, condition, or next steps — we will help you work it out.' },
-  { icon: MapPin, title: 'Rooted in Zimbabwe', desc: 'Based in Harare and serving buyers across the country, with an understanding of what local drivers actually need.' },
+  { icon: MapPin, title: 'Rooted in Zimbabwe', desc: 'Based in Gweru and serving buyers across the country, with an understanding of what local drivers actually need.' },
 ];
 
 const steps = [
@@ -29,8 +29,8 @@ export default function AboutUs() {
   return (
     <div className="bg-[#F5F5F2] text-[#0B0D0F]">
       <Seo
-        title="About — Breeze CarSale"
-        description="Learn about Breeze CarSale, our approach to carefully chosen vehicles, clear pricing, and direct, honest service in Zimbabwe."
+        title="About — Breeze CarDealership"
+        description="Learn about Breeze CarDealership, our approach to carefully chosen vehicles, clear pricing, and direct, honest service in Zimbabwe."
         url="/about"
         schema={[organizationSchema, websiteSchema, breadcrumbSchema([
           { name: 'Home', url: '/' },
@@ -47,14 +47,14 @@ export default function AboutUs() {
           <div className="mt-12 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#0B0D0F] text-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em]">
-                <span className="w-2 h-2 rounded-full bg-[#C8F542]" /> About Breeze CarSale
+                <span className="w-2 h-2 rounded-full bg-[#C8F542]" /> About Breeze CarDealership
               </span>
               <h1 className="mt-7 text-[clamp(2.8rem,6.5vw,6rem)] font-extrabold tracking-tight leading-[0.92]">
                 A better way to find
                 <span className="block text-[#5E646C]">your next car.</span>
               </h1>
               <p className="mt-7 text-lg md:text-xl text-[#5E646C] leading-relaxed max-w-xl">
-                We are a Harare-based dealership built around one idea: choosing a car should feel clear, calm, and genuinely human.
+                We are a Gweru-based dealership built around one idea: choosing a car should feel clear, calm, and genuinely human.
               </p>
               <p className="mt-4 text-base text-[#5E646C] leading-relaxed max-w-xl">
                 Carefully chosen vehicles, plainly listed prices, and a real person on the other end of the conversation.
@@ -71,7 +71,7 @@ export default function AboutUs() {
 
             <div className="lg:col-span-6 relative">
               <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] rounded-[2rem] overflow-hidden shadow-[0_30px_90px_rgba(11,13,15,0.16)]">
-                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=1200" alt="Vehicle at Breeze CarSale" className="w-full h-full object-cover" />
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=1200" alt="Vehicle at Breeze CarDealership" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0F]/45 via-transparent to-transparent" />
               </div>
               <div className="absolute -bottom-6 -left-2 sm:-left-6 w-44 sm:w-52 aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#F5F5F2] shadow-xl hidden sm:block">
@@ -110,7 +110,7 @@ export default function AboutUs() {
             </h2>
             <div className="mt-8 w-14 h-1 bg-[#C8F542]" />
             <p className="mt-8 text-base leading-relaxed text-[#5E646C]">
-              Breeze CarSale grew out of a simple frustration: too much of car buying is unclear. Prices hide, condition is vague, and answers are slow. We decided to do the opposite.
+              Breeze CarDealership grew out of a simple frustration: too much of car buying is unclear. Prices hide, condition is vague, and answers are slow. We decided to do the opposite.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#5E646C]">
               So we keep things straightforward. We list the vehicles we have, show the information we hold, and stay available while you decide. Whether you need a reliable daily driver or something with a little more presence, our team will help you explore what is actually available.
@@ -126,7 +126,7 @@ export default function AboutUs() {
                 <p className="text-2xl md:text-4xl font-bold tracking-tight leading-tight text-white">
                   We would rather answer every question than rush a decision.
                 </p>
-                <p className="mt-6 text-sm text-white/55">— The Breeze CarSale team, Harare</p>
+                <p className="mt-6 text-sm text-white/55">— The Breeze CarDealership team, Gweru</p>
               </div>
             </div>
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -146,7 +146,7 @@ export default function AboutUs() {
         <div className="max-w-[1400px] mx-auto">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#5E646C] mb-4">What we stand for</p>
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[0.96]">The Breeze standard.</h2>
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-[0.96]">The Breeze CarDealership standard.</h2>
             <p className="mt-5 text-base text-[#5E646C] leading-relaxed">Four commitments that shape how we list, how we talk, and how we help.</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -209,7 +209,7 @@ export default function AboutUs() {
                 Your next car starts
                 <span className="block text-white/45">with a conversation.</span>
               </h2>
-              <p className="mt-6 text-base text-white/60 leading-relaxed">Browse what's available, or talk to our team in Harare about what you're looking for.</p>
+              <p className="mt-6 text-base text-white/60 leading-relaxed">Browse what's available, or talk to our team in Gweru about what you're looking for.</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <Link to="/cars" className="inline-flex items-center justify-center gap-2 bg-[#C8F542] text-[#0B0D0F] px-7 py-4 rounded-full font-bold text-sm hover:bg-[#d7fb6a] transition-colors">

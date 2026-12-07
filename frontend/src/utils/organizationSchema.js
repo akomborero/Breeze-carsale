@@ -4,14 +4,13 @@
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'AutomotiveBusiness',
-  name: 'Breeze CarSale',
+  name: 'Breeze CarDealership',
   url: 'https://www.breezecarsale.co.zw',
   telephone: '+263 771716547',
-  email: 'tinotendakatsande@gmail.com',
+  email: 'breezecardealership@gmail.com',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'N04 Nigel Philip Eastly',
-    addressLocality: 'Harare',
+    addressLocality: 'Gweru',
     addressCountry: 'ZW',
   },
 };

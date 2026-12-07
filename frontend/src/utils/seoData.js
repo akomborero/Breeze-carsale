@@ -5,7 +5,7 @@
 import { normalizeImageUrl } from './imageUrl';
 
 export const SITE_URL = 'https://www.breezecarsale.co.zw';
-export const MARKET = 'Harare, Zimbabwe';
+export const MARKET = 'Gweru, Zimbabwe';
 
 function clean(value) {
   if (value === undefined || value === null) return '';
@@ -52,7 +52,7 @@ export function vehicleDescription(vehicle) {
   const detail = facts.length ? ` ${facts.join('. ')}.` : '';
   const note = supplied ? ` ${supplied}` : '';
 
-  return `Explore this ${subject} for sale in ${MARKET}.${detail}${note} Contact Breeze CarSale to enquire.`;
+  return `Explore this ${subject} for sale in ${MARKET}.${detail}${note} Contact Breeze CarDealership to enquire.`;
 }
 
 export function vehicleImages(vehicle) {
@@ -69,8 +69,8 @@ export function primaryVehicleImage(vehicle) {
 export function vehicleImageAlt(vehicle, index = null) {
   const subject = vehicleSubject(vehicle) || 'Vehicle';
   return index === null
-    ? `${subject} at Breeze CarSale`
-    : `${subject} - image ${index + 1} at Breeze CarSale`;
+    ? `${subject} at Breeze CarDealership`
+    : `${subject} - image ${index + 1} at Breeze CarDealership`;
 }
 
 function withoutUndefined(value) {
@@ -148,7 +148,7 @@ export function breadcrumbSchema(items) {
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Breeze CarSale',
+  name: 'Breeze CarDealership',
   url: SITE_URL,
   inLanguage: 'en-ZW',
 };

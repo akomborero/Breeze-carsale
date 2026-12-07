@@ -34,7 +34,7 @@ export default function Navbar({ isAuthenticated, user, onLogin, onLogout, isLog
           <Link to="/" className="flex items-center gap-3 group shrink-0">
             <span className="w-10 h-10 rounded-xl bg-[#0B0D0F] text-[#C8F542] flex items-center justify-center font-black text-lg tracking-tight group-hover:scale-105 transition-transform">B</span>
             <div className="leading-none">
-              <div className="text-[1.35rem] font-extrabold tracking-tight text-[#0B0D0F]">Breeze <span className="text-[#5E646C]">CarSale</span></div>
+              <div className="text-[1.35rem] font-extrabold tracking-tight text-[#0B0D0F]">Breeze <span className="text-[#5E646C]">CarDealership</span></div>
               <div className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#5E646C] mt-0.5">Zimbabwe</div>
             </div>
           </Link>

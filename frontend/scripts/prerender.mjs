@@ -1,4 +1,4 @@
-// Build-time prerendering for public Breeze CarSale pages.
+// Build-time prerendering for public Breeze CarDealership pages.
 //
 // Renders the existing React app with genuine data from the live inventory API,
 // writes static HTML for every public route, generates a sitemap from the same

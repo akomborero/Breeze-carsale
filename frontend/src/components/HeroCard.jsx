@@ -1,9 +1,41 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown, Gauge, Fuel, Settings2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Gauge, Fuel, Settings2 } from 'lucide-react';
 import { getCachedCars, setCachedCars } from '../utils/carsCache';
 import { getPrerenderData } from '../utils/prerenderData';
 import { normalizeImageUrl } from '../utils/imageUrl';
+
+function SearchBar({ cars, listingType, onSearch }) {
+  const [miles, setMiles] = useState('');
+  const [model, setModel] = useState('');
+  const [price, setPrice] = useState('');
+  const makes = [...new Set(cars.map((car) => car.make).filter(Boolean))];
+  const selectClass = 'flex-1 min-w-[130px] appearance-none bg-transparent px-5 py-3.5 text-sm font-semibold text-[#5E646C] outline-none cursor-pointer';
+
+  return (
+    <div className="mt-5 flex flex-col md:flex-row items-stretch bg-white rounded-2xl p-2 gap-2 max-w-3xl mx-auto shadow-[0_24px_60px_rgba(0,0,0,0.25)] text-[#0B0D0F]">
+      <select value={miles} onChange={(e) => setMiles(e.target.value)} className={selectClass} aria-label="Maximum mileage">
+        <option value="">Any Miles</option>
+        <option value="30000">Under 30,000 km</option>
+        <option value="60000">Under 60,000 km</option>
+        <option value="100000">Under 100,000 km</option>
+      </select>
+      <select value={model} onChange={(e) => setModel(e.target.value)} className={selectClass} aria-label="Make or model">
+        <option value="">Any Models</option>
+        {makes.map((make) => <option key={make} value={make}>{make}</option>)}
+      </select>
+      <select value={price} onChange={(e) => setPrice(e.target.value)} className={selectClass} aria-label="Maximum price">
+        <option value="">All Prices</option>
+        <option value="15000">Under $15,000</option>
+        <option value="30000">Under $30,000</option>
+        <option value="50000">Under $50,000</option>
+      </select>
+      <button onClick={() => onSearch({ miles, model, price, listingType })} className="md:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2F6BFF] text-white text-sm font-bold hover:bg-[#1f55d6] transition-colors">
+        Search Cars
+      </button>
+    </div>
+  );
+}
 
 // Cinematic mountain-road backdrop — luxury car driving through a dramatic landscape.
 const HERO_BACKDROP = 'https://images.pexels.com/photos/12040995/pexels-photo-12040995.jpeg?auto=compress&cs=tinysrgb&w=2400';
@@ -59,6 +91,17 @@ export default function HeroCard() {
   const nextSlide = () => setCurrentIndex((p) => (p + 1) % cars.length);
   const prevSlide = () => setCurrentIndex((p) => (p - 1 + cars.length) % cars.length);
 
+  const handleSearch = ({ miles, model, price, listingType: condition }) => {
+    const params = new URLSearchParams();
+    if (miles) params.set('maxMileage', miles);
+    if (model) params.set('make', model);
+    if (price) params.set('maxPrice', price);
+    if (condition === 'New') params.set('condition', 'new');
+    if (condition === 'Used') params.set('condition', 'used');
+    const query = params.toString();
+    navigate(query ? `/cars?${query}` : '/cars');
+  };
+
   if (!loading && cars.length > 0) {
     const activeCar = cars[currentIndex];
     return (
@@ -85,12 +128,7 @@ export default function HeroCard() {
               ))}
             </div>
 
-            <div className="mt-5 flex flex-col md:flex-row items-stretch bg-white rounded-2xl p-2 gap-2 max-w-3xl mx-auto shadow-[0_24px_60px_rgba(0,0,0,0.25)] text-[#0B0D0F]">
-              <button className="flex-1 flex items-center justify-between gap-2 px-5 py-3.5 rounded-xl hover:bg-[#F5F5F2] transition-colors text-sm font-semibold text-[#5E646C]">Any Miles <ChevronDown className="w-4 h-4" /></button>
-              <button className="flex-1 flex items-center justify-between gap-2 px-5 py-3.5 rounded-xl hover:bg-[#F5F5F2] transition-colors text-sm font-semibold text-[#5E646C]">Any Models <ChevronDown className="w-4 h-4" /></button>
-              <button className="flex-1 flex items-center justify-between gap-2 px-5 py-3.5 rounded-xl hover:bg-[#F5F5F2] transition-colors text-sm font-semibold text-[#5E646C]">Price: All Prices <ChevronDown className="w-4 h-4" /></button>
-              <button onClick={() => navigate('/cars')} className="md:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2F6BFF] text-white text-sm font-bold hover:bg-[#1f55d6] transition-colors">Search Cars</button>
-            </div>
+            <SearchBar cars={cars} listingType={listingType} onSearch={handleSearch} />
           </div>
 
           <div className="mt-auto w-full pt-16 flex flex-col md:flex-row md:items-end justify-between gap-6 text-left">
@@ -132,12 +170,7 @@ export default function HeroCard() {
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 py-28 w-full text-center">
         <p className="text-[#C8F542] font-semibold tracking-[0.22em] uppercase text-xs mb-5">Find cars for sale in and near you</p>
         <h1 className="text-[clamp(3rem,8.5vw,7.5rem)] font-extrabold leading-[0.9] tracking-tight">Find Your Perfect Car</h1>
-        <div className="mt-8 flex flex-col md:flex-row items-stretch bg-white rounded-2xl p-2 gap-2 max-w-3xl mx-auto shadow-[0_24px_60px_rgba(0,0,0,0.25)] text-[#0B0D0F]">
-          <button className="flex-1 px-5 py-3.5 text-sm font-semibold text-[#5E646C] text-left">Any Miles</button>
-          <button className="flex-1 px-5 py-3.5 text-sm font-semibold text-[#5E646C] text-left">Any Models</button>
-          <button className="flex-1 px-5 py-3.5 text-sm font-semibold text-[#5E646C] text-left">Price: All Prices</button>
-          <button onClick={() => navigate('/cars')} className="px-7 py-3.5 rounded-xl bg-[#2F6BFF] text-white text-sm font-bold hover:bg-[#1f55d6] transition-colors">Search Cars</button>
-        </div>
+        <SearchBar cars={cars} listingType={listingType} onSearch={handleSearch} />
         <p className="mt-8 text-lg text-white/65 max-w-xl mx-auto leading-relaxed">A curated marketplace for pre-owned and new vehicles in Zimbabwe. Transparent pricing and a buying experience that feels effortless.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button onClick={() => navigate('/cars')} className="inline-flex items-center gap-2 bg-[#C8F542] text-[#0B0D0F] px-7 py-4 rounded-full font-bold text-sm hover:bg-[#d7fb6a] transition-colors">Find your next car <ArrowRight className="w-4 h-4" /></button>

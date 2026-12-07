@@ -31,7 +31,7 @@ export default function FAQSection() {
               Questions,
               <span className="block text-[#5E646C]">answered.</span>
             </h2>
-            <p className="mt-6 text-[#5E646C] leading-relaxed max-w-sm">Everything you need to know about buying and selling with Breeze CarSale.</p>
+            <p className="mt-6 text-[#5E646C] leading-relaxed max-w-sm">Everything you need to know about buying and selling with Breeze CarDealership.</p>
 
             <div className="mt-10 bg-[#0B0D0F] text-white rounded-[2rem] p-7">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8F542] mb-3">Still need help?</p>
@@ -39,7 +39,7 @@ export default function FAQSection() {
               <p className="mt-3 text-sm text-white/60 leading-relaxed">Can't find what you're looking for? We're a message away.</p>
               <div className="mt-6 flex flex-col gap-3">
                 <a href="https://wa.me/263771716547" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-5 py-3.5 rounded-full bg-[#C8F542] text-[#0B0D0F] font-bold text-sm hover:bg-[#d7fb6a] transition-colors">Chat on WhatsApp</a>
-                <a href="mailto:tinotendakatsande@gmail.com" className="inline-flex items-center justify-center px-5 py-3.5 rounded-full border border-white/15 text-white font-semibold text-sm hover:bg-white/10 transition-colors">Email us</a>
+                <a href="mailto:breezecardealership@gmail.com" className="inline-flex items-center justify-center px-5 py-3.5 rounded-full border border-white/15 text-white font-semibold text-sm hover:bg-white/10 transition-colors">Email us</a>
               </div>
             </div>
           </div>

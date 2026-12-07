@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Breeze CarSale">
-  <rect width="64" height="64" rx="12" fill="#000000"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" font-style="italic" fill="#ffffff">KA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Breeze CarDealership">
+  <rect width="64" height="64" rx="16" fill="#0B0D0F"/>
+  <path d="M20 44V19h12.5c7 0 11.5 3.6 11.5 9.2 0 3.9-2.2 6.6-5.8 7.8L45 44h-8.2l-6.2-7.2h-3V44H20Zm6.6-12.6h5c2.7 0 4.3-1.2 4.3-3.1 0-1.9-1.6-3-4.3-3h-5v6.1Z" fill="#C8F542"/>
+  <path d="M41 17h13M45 23h13M43 29h13" stroke="#C8F542" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
 </svg>

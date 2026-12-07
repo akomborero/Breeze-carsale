@@ -23,7 +23,7 @@ export default function SellCarBanner() {
 
         <div className="relative bg-[#EEF0FF] p-10 md:p-14 flex flex-col justify-center">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(47,107,255,0.12),transparent_50%)] pointer-events-none" />
-          <p className="relative text-xs font-bold uppercase tracking-[0.24em] text-[#2F6BFF] mb-4">Sell with Breeze</p>
+          <p className="relative text-xs font-bold uppercase tracking-[0.24em] text-[#2F6BFF] mb-4">Sell with Breeze CarDealership</p>
           <h2 className="relative text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B0D0F] leading-[1.05]">Get A Fair Price For Your Car — Sell To Us Today</h2>
           <p className="relative mt-5 text-sm md:text-base leading-relaxed text-[#5E646C] max-w-lg">We are committed to providing our customers with exceptional service, competitive pricing, and a wide range of options.</p>
           <ul className="relative mt-8 space-y-3">

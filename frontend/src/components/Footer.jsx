@@ -25,7 +25,7 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <Link to="/" className="inline-flex items-center gap-3">
               <span className="w-10 h-10 rounded-xl bg-[#C8F542] text-[#0B0D0F] flex items-center justify-center font-black text-lg">B</span>
-              <span className="text-2xl font-extrabold tracking-tight">Breeze <span className="text-white/45">CarSale</span></span>
+              <span className="text-2xl font-extrabold tracking-tight">Breeze <span className="text-white/45">CarDealership</span></span>
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-white/55 max-w-sm">Premium pre-owned and new vehicles in Zimbabwe. Curated inventory, transparent pricing, and a team that actually picks up the phone.</p>
           </div>
@@ -44,13 +44,13 @@ export default function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Contact</h4>
             <ul className="space-y-3 text-sm text-white/70">
               <li><a href="tel:+263771716547" className="hover:text-white transition-colors">0771716547</a></li>
-              <li><a href="mailto:tinotendakatsande@gmail.com" className="hover:text-white transition-colors break-all">tinotendakatsande@gmail.com</a></li>
+              <li><a href="mailto:breezecardealership@gmail.com" className="hover:text-white transition-colors break-all">breezecardealership@gmail.com</a></li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
             <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Visit</h4>
-            <p className="text-sm text-white/70 leading-relaxed">N04 Nigel Philip Eastly<br />Harare, Zimbabwe</p>
+            <p className="text-sm text-white/70 leading-relaxed">Gweru, Zimbabwe</p>
             <div className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-[#C8F542]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C8F542]" /> Open for enquiries
             </div>
@@ -58,7 +58,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-white/40">
-          <span>© 2026 Breeze CarSale. All rights reserved.</span>
+          <span>© 2026 Breeze CarDealership. All rights reserved.</span>
           <span>Designed &amp; Developed by <span className="text-white/65 font-medium">Makomborero Chidziva</span></span>
         </div>
       </div>

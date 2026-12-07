@@ -208,7 +208,7 @@ export default function ManageInventory({ onLogout }) {
       <div className="flex items-center justify-between border-b border-black/5 bg-white/80 backdrop-blur-xl px-5 py-4 lg:hidden sticky top-0 z-30">
         <Link to="/" className="flex items-center gap-2 font-extrabold tracking-tight text-[#0B0D0F]">
           <span className="w-8 h-8 rounded-lg bg-[#0B0D0F] text-[#C8F542] flex items-center justify-center text-sm font-black">B</span>
-          Breeze Admin
+          Breeze CarDealership Admin
         </Link>
         <button type="button" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle admin navigation" aria-expanded={sidebarOpen} className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-[#0B0D0F]">
           {sidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -221,7 +221,7 @@ export default function ManageInventory({ onLogout }) {
             <Link to="/" className="flex items-center gap-3 group">
               <span className="w-11 h-11 rounded-2xl bg-[#C8F542] text-[#0B0D0F] flex items-center justify-center font-black text-lg group-hover:scale-105 transition-transform">B</span>
               <div>
-                <div className="text-lg font-extrabold tracking-tight">Breeze <span className="text-white/45">CarSale</span></div>
+                <div className="text-lg font-extrabold tracking-tight">Breeze <span className="text-white/45">CarDealership</span></div>
                 <div className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#C8F542]">Admin Console</div>
               </div>
             </Link>
@@ -284,7 +284,7 @@ export default function ManageInventory({ onLogout }) {
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#5E646C] mb-3">Fleet management</p>
                 <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#0B0D0F] leading-[0.95]">Inventory <span className="text-[#5E646C]">control.</span></h1>
-                <p className="mt-3 text-sm md:text-base text-[#5E646C] max-w-2xl">Add, manage, and publish the vehicles that appear on Breeze CarSale.</p>
+                <p className="mt-3 text-sm md:text-base text-[#5E646C] max-w-2xl">Add, manage, and publish the vehicles that appear on Breeze CarDealership.</p>
               </div>
               <a href="#create-listing" className="inline-flex items-center justify-center gap-2 self-start rounded-2xl bg-[#0B0D0F] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#1a1f24] shadow-[0_12px_30px_rgba(11,13,15,0.18)]">
                 <Plus className="h-4 w-4" /> Add vehicle

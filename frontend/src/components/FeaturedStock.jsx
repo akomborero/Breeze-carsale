@@ -123,7 +123,7 @@ export default function FeaturedStock() {
                     </div>
                     <div className="pt-4">
                       <h3 className="text-base font-bold text-[#0B0D0F] truncate">{car.title}</h3>
-                      <p className="mt-1 text-xs text-[#5E646C] truncate">{car.description || `${car.year} · Breeze CarSale`}</p>
+                      <p className="mt-1 text-xs text-[#5E646C] truncate">{car.description || `${car.year} · Breeze CarDealership`}</p>
                       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#5E646C] font-medium">
                         {car.mileage && <span className="inline-flex items-center gap-1"><Gauge className="w-3.5 h-3.5" />{Number(car.mileage).toLocaleString()} Mi</span>}
                         {car.fuel && <span className="inline-flex items-center gap-1"><Fuel className="w-3.5 h-3.5" />{car.fuel}</span>}

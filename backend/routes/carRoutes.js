@@ -11,6 +11,7 @@ import {
   updateCarStatus,
   deleteCarImage,
 } from '../controllers/carController.js';
+import { listCarReviews, createCarReview } from '../controllers/reviewController.js';
 import { upload } from '../middleware/uploadMiddleware.js';
 
 const router = express.Router();
@@ -24,6 +25,10 @@ router.post('/upload', upload.single('image'), uploadCarImage);
 // Image binary endpoints
 router.get('/images/:imageId', getCarImage);
 router.delete('/images/:imageId', deleteCarImage);
+
+// Reviews for a vehicle (public read/write)
+router.get('/:id/reviews', listCarReviews);
+router.post('/:id/reviews', createCarReview);
 
 // ID-specific endpoints
 router.get('/:id', getCarById);

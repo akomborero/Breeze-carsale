@@ -64,10 +64,10 @@ export default function AdminLoginModal({ isOpen, onClose, onSuccess }) {
         <div className="relative px-7 pb-6 pt-8">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#0B0D0F] text-white px-3 py-1.5 text-[11px] font-bold tracking-wide">
             <span className="w-5 h-5 rounded-md bg-[#C8F542] text-[#0B0D0F] flex items-center justify-center text-[10px] font-black">B</span>
-            Breeze Admin
+            Breeze CarDealership Admin
           </div>
           <h2 id="admin-login-title" className="mt-6 text-3xl font-extrabold tracking-tight text-[#0B0D0F]">Welcome back.</h2>
-          <p className="mt-2 text-sm text-[#5E646C]">Sign in to manage the Breeze CarSale inventory.</p>
+          <p className="mt-2 text-sm text-[#5E646C]">Sign in to manage the Breeze CarDealership inventory.</p>
         </div>
 
         {errorMessage && (

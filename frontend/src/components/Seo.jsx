@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 
-const SITE_NAME = 'Breeze CarSale';
+const SITE_NAME = 'Breeze CarDealership';
 // The live host is www.breezecarsale.co.zw (apex 308-redirects to www).
 // Canonical urls must point at the final, directly-resolving host.
 const SITE_URL = 'https://www.breezecarsale.co.zw';
@@ -13,14 +13,14 @@ const toAbsoluteUrl = (url) => {
 };
 
 // Page titles already contain the site name in a number of places. Normalise
-// first so we never emit "… — Breeze CarSale | Breeze CarSale".
+// first so we never emit "… — Breeze CarDealership | Breeze CarDealership".
 const toPageTitle = (title) => {
   if (!title) return `${SITE_NAME} — Quality Vehicles in Zimbabwe`;
 
   const cleaned = title
-    .replace(/(?:\s+[|—–-]\s*)Breeze CarSale\s+Auto\s*$/i, '')
-    .replace(/^Breeze CarSale\s+Auto\s*[|—–-]\s*/i, '')
-    .replace(/^Breeze CarSale\s+Auto$/i, '')
+    .replace(/(?:\s+[|—–-]\s*)Breeze CarDealership\s+Auto\s*$/i, '')
+    .replace(/^Breeze CarDealership\s+Auto\s*[|—–-]\s*/i, '')
+    .replace(/^Breeze CarDealership\s+Auto$/i, '')
     .trim();
 
   return cleaned ? `${cleaned} | ${SITE_NAME}` : `${SITE_NAME} — Quality Vehicles in Zimbabwe`;
@@ -28,7 +28,7 @@ const toPageTitle = (title) => {
 
 export default function Seo({ title, description, image, url, type = 'website', schema }) {
   const safeTitle = toPageTitle(title);
-  const safeDesc = description || 'Breeze CarSale — Quality pre-owned and new vehicles in Zimbabwe.';
+  const safeDesc = description || 'Breeze CarDealership — Quality pre-owned and new vehicles in Zimbabwe.';
   const safeImage = image || 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=1200';
   const absoluteUrl = toAbsoluteUrl(url);
 

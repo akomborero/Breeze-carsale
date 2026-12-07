@@ -9,6 +9,7 @@ import AboutUs from './components/pages/AboutUs';
 import NewsAndVideos from './components/pages/NewsAndVideos';
 import SellYourCar from './components/pages/SellYourCar';
 import ManageInventory from './components/pages/ManageInventory';
+import FloatingContact from './components/FloatingContact';
 
 function readStoredSession() {
   try {
@@ -97,6 +98,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <FloatingContact />
     </div>
   );
 }
