@@ -10,10 +10,10 @@ function SearchBar({ cars, listingType, onSearch }) {
   const [model, setModel] = useState('');
   const [price, setPrice] = useState('');
   const makes = [...new Set(cars.map((car) => car.make).filter(Boolean))];
-  const selectClass = 'flex-1 min-w-[130px] appearance-none bg-transparent px-5 py-3.5 text-sm font-semibold text-[#5E646C] outline-none cursor-pointer';
+  const selectClass = 'flex-1 min-w-[130px] appearance-none bg-transparent px-5 py-3.5 text-sm font-bold text-[#0B0D0F] outline-none cursor-pointer placeholder:text-[#5E646C] focus:text-[#0B0D0F]';
 
   return (
-    <div className="mt-5 flex flex-col md:flex-row items-stretch bg-white rounded-2xl p-2 gap-2 max-w-3xl mx-auto shadow-[0_24px_60px_rgba(0,0,0,0.25)] text-[#0B0D0F]">
+    <div className="mt-5 flex flex-col md:flex-row items-stretch bg-[#F5F5F2]/95 backdrop-blur-md rounded-2xl p-2 gap-2 max-w-3xl mx-auto border border-white/25 shadow-[0_24px_60px_rgba(0,0,0,0.35)] text-[#0B0D0F]">
       <select value={miles} onChange={(e) => setMiles(e.target.value)} className={selectClass} aria-label="Maximum mileage">
         <option value="">Any Miles</option>
         <option value="30000">Under 30,000 km</option>
@@ -30,7 +30,7 @@ function SearchBar({ cars, listingType, onSearch }) {
         <option value="30000">Under $30,000</option>
         <option value="50000">Under $50,000</option>
       </select>
-      <button onClick={() => onSearch({ miles, model, price, listingType })} className="md:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2F6BFF] text-white text-sm font-bold hover:bg-[#1f55d6] transition-colors">
+      <button onClick={() => onSearch({ miles, model, price, listingType })} className="md:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#C8F542] text-[#0B0D0F] text-sm font-extrabold shadow-[0_8px_24px_rgba(200,245,66,0.25)] hover:bg-[#d7fb6a] transition-colors">
         Search Cars
       </button>
     </div>

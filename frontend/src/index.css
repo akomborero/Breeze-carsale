@@ -17,11 +17,21 @@ html {
 }
 
 body {
-  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
   background: var(--breeze-bg);
   color: var(--breeze-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.011em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.035em;
+}
+
+/* Manrope tops out at 800 — keep the heaviest utility real, not synthesised. */
+.font-black {
+  font-weight: 800;
 }
 
 ::selection {

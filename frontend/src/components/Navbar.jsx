@@ -33,10 +33,7 @@ export default function Navbar({ isAuthenticated, user, onLogin, onLogout, isLog
         <nav className="max-w-[1400px] mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-6">
           <Link to="/" className="flex items-center gap-3 group shrink-0">
             <span className="w-10 h-10 rounded-xl bg-[#0B0D0F] text-[#C8F542] flex items-center justify-center font-black text-lg tracking-tight group-hover:scale-105 transition-transform">B</span>
-            <div className="leading-none">
-              <div className="text-[1.35rem] font-extrabold tracking-tight text-[#0B0D0F]">Breeze <span className="text-[#5E646C]">CarDealership</span></div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#5E646C] mt-0.5">Zimbabwe</div>
-            </div>
+            <span className="text-[1.5rem] font-extrabold tracking-tight text-[#0B0D0F]">Breeze</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-1 bg-white/70 border border-black/5 rounded-full px-2 py-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
